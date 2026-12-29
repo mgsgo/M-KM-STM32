@@ -8,7 +8,7 @@
 
 CC     ?= gcc
 OUT    ?= .
-CFLAGS := -std=c99 -Wall -Wextra -Wpedantic -Werror -O2 -I../../include -I../src
+CFLAGS := -std=c99 -Wall -Wextra -Wpedantic -Werror -O2 -I../../../include -I../src
 
 SRCS := host_test.c ../src/master_logic.c ../src/hid_queue.c ../src/serial_no.c
 
@@ -16,7 +16,7 @@ SRCS := host_test.c ../src/master_logic.c ../src/hid_queue.c ../src/serial_no.c
 
 all: run
 
-$(OUT)/host_test: $(SRCS) $(wildcard ../src/*.h) $(wildcard ../../include/*.h)
+$(OUT)/host_test: $(SRCS) $(wildcard ../src/*.h) $(wildcard ../../../include/*.h)
 	mkdir -p $(OUT)
 	$(CC) $(CFLAGS) -o $@ $(SRCS)
 

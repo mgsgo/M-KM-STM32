@@ -70,7 +70,7 @@ make check PYTHON=python                      # same, where Python 3 is called "
 make clean
 ```
 
-`TOOLCHAIN` is the full tool prefix, exactly as in `firmware/Makefile`: the directory of the
+`TOOLCHAIN` is the full tool prefix, exactly as in `firmware/v400/Makefile`: the directory of the
 toolchain binaries followed by `arm-none-eabi-`. Leave it out when `arm-none-eabi-gcc` is on
 `PATH`. On Windows the path may use forward slashes, for example
 `TOOLCHAIN=C:/toolchain/bin/arm-none-eabi-`.

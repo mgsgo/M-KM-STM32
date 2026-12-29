@@ -10,14 +10,17 @@ This repository contains the complete software side:
 | Folder | Contents | Licence |
 |---|---|---|
 | `bootloader/` | USB DFU 1.1 bootloader for the STM32F103C8 (WinUSB, no driver install on Windows) | MIT |
-| `firmware/` | One application image for MASTER and SLAVE (role picked by a strap pin) | MIT |
+| `firmware/v400/` | One application image for MASTER and SLAVE (role picked by a strap pin), version 4.00 | MIT |
+| `hardware/` | Carrier board (Blue Pill x4, OLED, SPI LCD): EasyEDA project, schematic PDF, Gerber, BOM | MIT |
+| `images/` | Built bootloader and firmware binaries | MIT |
 | `host-windows/` | `UsbKmHost.exe`: tray program for PC A (Windows 11, built with the C# compiler that ships with Windows) | MIT |
 | `host-linux/` | `usbkmhost`: helper for a SLAVE PC on Linux (hidraw) | MIT |
 | `include/` | Shared headers: USB IDs, flash layout, wire protocol, pins, register map, version | MIT |
 | `docs/` | Behaviour specification (`docs/spec/`) and hardware notes (`docs/hardware.md`) | MIT |
 | `tests/` | Host tests of the wire protocol (C) | MIT |
 
-The carrier PCB design is **not** part of this repository.
+The carrier board is in [`hardware/`](hardware/). Each firmware version has its own folder under
+`firmware/`; hardware revisions are folders under `hardware/`.
 
 ## Clean-room design
 
@@ -78,19 +81,19 @@ The USB manufacturer string of all three devices is `USB-KM Project`.
 Nothing needs to be installed beyond a compiler for each target.
 
 - **Bootloader and firmware** (needs `arm-none-eabi-gcc` and `make`):
-  `make -C bootloader` and `make -C firmware` with the toolchain on `PATH`, or
+  `make -C bootloader` and `make -C firmware/v400` with the toolchain on `PATH`, or
   `make -C bootloader TOOLCHAIN=<dir>/arm-none-eabi-` and
-  `make -C firmware TOOLCHAIN=<dir>/arm-none-eabi-` otherwise. In both Makefiles `TOOLCHAIN` is
+  `make -C firmware/v400 TOOLCHAIN=<dir>/arm-none-eabi-` otherwise. In both Makefiles `TOOLCHAIN` is
   the full tool prefix (directory plus `arm-none-eabi-`). Results are in `build/` (`.bin`,
   `.hex`). `make check` runs the descriptor check (Python 3, standard library only; add
   `PYTHON=python` where Python 3 is not called `python3`). Details in `bootloader/README.md`
-  and `firmware/README.md`.
+  and `firmware/v400/README.md`.
 - **Windows host program:** run `host-windows\build.cmd`. It uses the C# compiler of the .NET
   Framework 4.8 that is part of Windows 11, so no SDK or other installation is needed. The result is
   `host-windows\bin\UsbKmHost.exe` (with the program icon and file version 4.0.0.0). See
   `host-windows/README.md`.
 - **Linux host program:** `make -C host-linux` (gcc, glibc, kernel headers only). See `host-linux/README.md`.
-- **Host tests:** `make -C tests/c_proto_test` (shared C protocol header), `make -C firmware/tests`
+- **Host tests:** `make -C tests/c_proto_test` (shared C protocol header), `make -C firmware/v400/tests`
   (firmware logic on the host), `host-windows\tests\csharp_proto_test\build_and_run.cmd` (C#).
 
 ## Installing on hardware

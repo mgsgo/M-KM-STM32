@@ -12,7 +12,7 @@ application validity rule (docs/spec/02 section 4).
 
 Standard library only.  Usage:
     python -I check_descriptors.py --elf build/firmware.elf \
-        --bin build/firmware.bin --spec ../docs/spec/07-hid-and-descriptors.md
+        --bin build/firmware.bin --spec ../../docs/spec/07-hid-and-descriptors.md
 Exit code 0 = all checks passed.
 """
 

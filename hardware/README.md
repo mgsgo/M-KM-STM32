@@ -1,0 +1,20 @@
+# Hardware
+
+Carrier board for four Blue Pill modules (one MASTER and three SLAVE), a 0.96" I2C OLED and a 2.0"
+SPI LCD. Each revision is a folder here.
+
+| Folder | Revision | Status |
+|---|---|---|
+| [`02-4board-th-hole-A01/`](02-4board-th-hole-A01/) | **A01**, through-hole headers | ordered 2026-12-12 |
+
+Later revisions and the SMD socket variant will be added as further folders.
+
+## Licence
+
+The hardware design files in this folder (EasyEDA project, schematic, PCB layout, Gerber, BOM,
+pick-and-place, drawings) are licensed under the **MIT License**, see [`LICENSE`](LICENSE) (the same
+text as the repository's top-level licence), Copyright (c) 2026 mgsgo.
+
+Component symbols and footprints come from the EasyEDA / LCSC component library (the LCSC part numbers
+are in the BOM). Their terms are those of that library; the MIT grant covers the design itself:
+schematic, placement, routing, board outline, silkscreen text and the documents.

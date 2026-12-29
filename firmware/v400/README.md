@@ -11,11 +11,11 @@ One firmware image for every USB-KM board (STM32F103C8 "Blue Pill" class). A str
 | tied to GND | MASTER | vendor bulk interface for WinUSB, VID:PID 1209:0002, `USB-KM Master` |
 | open | SLAVE | HID composite keyboard + mouse + consumer/vendor feature, 1209:0003, `USB-KM Slave` |
 
-The image runs behind the DFU bootloader (`../bootloader`) and is linked at **0x08002000**
-(56 KB flash, 20 KB RAM). Firmware version word: **0x0400** ("4.00", `../include/version.h`).
+The image runs behind the DFU bootloader (`../../bootloader`) and is linked at **0x08002000**
+(56 KB flash, 20 KB RAM). Firmware version word: **0x0400** ("4.00", `../../include/version.h`).
 
-The behaviour follows `../docs/spec` (01, 02, 04, 05, 06, 07, 10). Implementation choices where
-the spec is silent are listed in `../docs/spec/_gaps.md` (section WP3).
+The behaviour follows `../../docs/spec` (01, 02, 04, 05, 06, 07, 10). Implementation choices where
+the spec is silent are listed in `../../docs/spec/_gaps.md` (section WP3).
 
 ## Building
 
@@ -66,7 +66,7 @@ interface, SLAVE_TO_BOOT_FWD to reach a SLAVE through the MASTER, or the HID fea
 
 ```
 python -I scripts/check_descriptors.py --elf build/firmware.elf --bin build/firmware.bin \
-       --spec ../docs/spec/07-hid-and-descriptors.md
+       --spec ../../docs/spec/07-hid-and-descriptors.md
 ```
 
 Reads the ELF symbol table, takes every constant descriptor (device, configuration, BOS,
@@ -89,7 +89,7 @@ make -C tests            # host C compiler needed (gcc / clang)
 - `serial_no.c`: serial text and selection (UID / device-ID page / zeros, spec 11 section 6 and
   the example string in spec 07).
 
-The shared header test in `../tests/c_proto_test` covers framing, CRC and parser resync.
+The shared header test in `../../tests/c_proto_test` covers framing, CRC and parser resync.
 
 ## Source layout
 

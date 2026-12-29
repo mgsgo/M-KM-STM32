@@ -1,6 +1,6 @@
 # Built images, version 4.00
 
-Ready-to-write binaries for the STM32F103C8 "Blue Pill", built from the sources of this repository
+Ready-to-write binaries for the STM32F103C8 "Blue Pill", built from `firmware/v400` and `bootloader` of this repository
 with `arm-none-eabi-gcc` 13.3.1. MIT licence (see `../LICENSE`); no libgcc or libc code is linked in.
 
 | File | Write to | Contents |

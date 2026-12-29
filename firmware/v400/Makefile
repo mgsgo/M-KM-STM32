@@ -52,7 +52,7 @@ CFLAGS := $(ARCH) -std=c99 -Os -g3 \
 	-ffreestanding -fno-builtin -fno-common \
 	-fno-tree-loop-distribute-patterns \
 	-ffunction-sections -fdata-sections \
-	-I../include -Isrc -MMD -MP
+	-I../../include -Isrc -MMD -MP
 
 LDFLAGS := $(ARCH) -nostdlib -nostartfiles -T link.ld \
 	-Wl,--gc-sections -Wl,-Map=$(TARGET).map -Wl,--cref
@@ -80,7 +80,7 @@ size: $(TARGET).elf
 	$(SIZE) $<
 
 check: $(TARGET).bin
-	$(PYTHON) -I scripts/check_descriptors.py --elf $(TARGET).elf --bin $(TARGET).bin --spec ../docs/spec/07-hid-and-descriptors.md
+	$(PYTHON) -I scripts/check_descriptors.py --elf $(TARGET).elf --bin $(TARGET).bin --spec ../../docs/spec/07-hid-and-descriptors.md
 
 clean:
 	rm -rf $(BUILD)
