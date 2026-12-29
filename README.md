@@ -107,6 +107,10 @@ No host tool is bundled in this repository.
 hardware with one MASTER and one SLAVE board; the second and third SLAVE ports have not been
 tested.
 
+## Built images
+
+Ready-to-write bootloader and firmware binaries are in [images/](images/README.md).
+
 ## Privacy note
 
 `UsbKmHost.exe` can write a log of typed keys for debugging (`/log`). It is **off by default**; never
