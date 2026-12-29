@@ -9,12 +9,22 @@ populated). Board outline 110.49 x 73.66 mm, two layers, GND copper pour. Schema
 |---|---|
 | `design/` | `M-KM-STM32_A01.epro`: EasyEDA Pro project (schematic + PCB), import it with *File -> Open* |
 | `manufacturing/` | `Gerber_M-KM-STM32_A01.zip`, `BOM_M-KM-STM32_A01.xlsx`, `PickAndPlace_M-KM-STM32_A01.xlsx` |
-| `docs/` | `M-KM-STM32_A01_schematic.pdf` (schematic), `RST-PA6-jumper.png` |
+| `docs/` | `M-KM-STM32_A01_schematic.pdf` (schematic), `RST-PA6-jumper.png`, 3D views |
 
 The Gerber zip was exported again on 2026-12-29 from the same project, after the schematic page was
 renamed. A layer-by-layer comparison with the export of 2026-12-11 (the one kept in the project's order
 folder) shows the same drawn objects and the same copper area; only the coordinates of one vertex on a
 straight copper edge are written differently.
+
+## 3D views
+
+Rendered by the EasyEDA 3D preview.
+
+![3D view, angled](docs/3d-angled.png)
+
+| Top | Bottom |
+|---|---|
+| ![3D view, top](docs/3d-top.png) | ![3D view, bottom](docs/3d-bottom.png) |
 
 ## Known limitation of this revision
 
