@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 mgsgo
+[Desktop Entry]
+Type=Application
+Name=UsbKmHost (USB-KM)
+Comment=USB-KM SLAVE PC agent
+Exec=/usr/local/bin/usbkmhost --autostart
+Terminal=false
+X-GNOME-Autostart-enabled=true

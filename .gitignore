@@ -1,0 +1,15 @@
+build/
+bin/
+obj/
+*.o
+*.d
+*.elf
+*.map
+*.hex
+*.exe
+*.log
+*.old
+__pycache__/
+*.pyc
+tests/c_proto_test/proto_test
+firmware/tests/host_test

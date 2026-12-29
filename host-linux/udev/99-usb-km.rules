@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 mgsgo
+#
+# USB keyboard/mouse sharer: let the logged-in user open the SLAVE hidraw
+# nodes, and the bootloader / MASTER USB devices (libusb tools) without root.
+
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="0003", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="000[123]", MODE="0660", GROUP="plugdev", TAG+="uaccess"

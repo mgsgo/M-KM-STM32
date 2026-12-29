@@ -1,0 +1,10 @@
+; SPDX-License-Identifier: MIT
+; Copyright (c) 2026 mgsgo
+; UsbKmHost 설정 파일. 값을 바꾼 뒤에는 UsbKmHost를 다시 시작해야 적용됩니다.
+; 단축키 형식: Ctrl / Alt / Shift / Win 과 키 이름을 + 로 연결합니다 (예: Ctrl+Alt+F12).
+; PC A 역할: 누를 때마다 PC A -> SLAVE1 -> SLAVE2 -> SLAVE3 -> PC A 순서로 전환합니다 (준비된 SLAVE만).
+; SLAVE PC 역할: 그 PC의 자체 키보드로 누르면 'PC A로 돌아가기'를 요청합니다.
+Hotkey=Ctrl+Alt+F12
+; 역할: auto = 연결된 보드로 결정 (MASTER가 있으면 PC A, SLAVE가 있으면 SLAVE PC)
+;       host = 항상 PC A 역할, slave = 항상 SLAVE PC 역할
+Role=auto
