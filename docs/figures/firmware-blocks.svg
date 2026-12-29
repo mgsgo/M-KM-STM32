@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="830" viewBox="0 0 1120 830" role="img"><title>USB-KM firmware v400 block diagram</title><desc>Layers of the firmware: role code (MASTER and SLAVE) on top of common services, on top of the STM32F103 hardware.</desc>
+<rect x="0" y="0" width="1120" height="830" rx="0" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+<text x="560" y="30" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2937">Firmware v400: block diagram</text>
+<rect x="20" y="50" width="1080" height="248" rx="6" fill="#fffdf5" stroke="#d6c27a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="34" y="72" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">Application image (firmware/v400): one image, the role is chosen once at start-up from strap pin PB8</text>
+<rect x="35" y="84" width="510" height="204" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.4"/>
+<text x="47" y="104" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2937">MASTER role</text>
+<text x="533" y="104" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#6b7280" font-style="italic">uses UART channels 1..3, one per SLAVE</text>
+<rect x="575" y="84" width="510" height="204" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.4"/>
+<text x="587" y="104" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2937">SLAVE role</text>
+<text x="1073" y="104" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#6b7280" font-style="italic">uses UART channel 1 only, to the MASTER</text>
+<rect x="48" y="116" width="237" height="160" rx="6" fill="#fff3d6" stroke="#d98e04" stroke-width="1.4"/>
+<text x="57" y="136.05" font-family="'Courier New', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">master.c</text>
+<text x="57" y="152.725" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Platform part: USB vendor interface</text>
+<text x="57" y="167.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">(bulk EP1 OUT / EP2 IN, WinUSB),</text>
+<text x="57" y="181.475" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">target push buttons, LED and the</text>
+<text x="57" y="195.85" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">main loop. Moves bytes between USB,</text>
+<text x="57" y="210.225" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">the UART links and the logic.</text>
+<rect x="298" y="116" width="237" height="160" rx="6" fill="#fff3d6" stroke="#d98e04" stroke-width="1.4"/>
+<text x="307" y="136.05" font-family="'Courier New', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">master_logic.c</text>
+<text x="307" y="152.725" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Decisions only, no hardware access:</text>
+<text x="307" y="167.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">target selection, routing of host</text>
+<text x="307" y="181.475" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">frames, link watchdogs, status</text>
+<text x="307" y="195.85" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">record, LED pattern. Built and</text>
+<text x="307" y="210.225" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">tested on a PC</text>
+<text x="307" y="224.6" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">(firmware/v400/tests).</text>
+<line x1="289.2" y1="196" x2="293.8" y2="196" stroke="#d98e04" stroke-width="2" stroke-linecap="round"/>
+<polygon points="298,196 292,198.52 292,193.48" fill="#d98e04" stroke="none" stroke-width="1"/>
+<polygon points="285,196 291,193.48 291,198.52" fill="#d98e04" stroke="none" stroke-width="1"/>
+<rect x="588" y="116" width="237" height="160" rx="6" fill="#e6f4e6" stroke="#3f8f3f" stroke-width="1.4"/>
+<text x="597" y="136.05" font-family="'Courier New', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">slave.c</text>
+<text x="597" y="152.725" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">USB HID composite device (keyboard,</text>
+<text x="597" y="167.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">mouse, consumer control + vendor</text>
+<text x="597" y="181.475" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">feature report), main loop, link to</text>
+<text x="597" y="195.85" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">the MASTER, 'back to PC A' request,</text>
+<text x="597" y="210.225" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">bootloader request.</text>
+<rect x="838" y="116" width="237" height="160" rx="6" fill="#e6f4e6" stroke="#3f8f3f" stroke-width="1.4"/>
+<text x="847" y="136.05" font-family="'Courier New', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">hid_queue.c</text>
+<text x="847" y="152.725" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Report queues drained to the USB</text>
+<text x="847" y="167.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">endpoints: keyboard 16, mouse 16</text>
+<text x="847" y="181.475" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">(consecutive moves merged),</text>
+<text x="847" y="195.85" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">consumer 8.</text>
+<line x1="829.2" y1="196" x2="833.8" y2="196" stroke="#3f8f3f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="838,196 832,198.52 832,193.48" fill="#3f8f3f" stroke="none" stroke-width="1"/>
+<polygon points="825,196 831,193.48 831,198.52" fill="#3f8f3f" stroke="none" stroke-width="1"/>
+<line x1="290" y1="298" x2="290" y2="315.7" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="290,322 286.22,313 293.78,313" fill="#6b7280" stroke="none" stroke-width="1"/>
+<line x1="830" y1="298" x2="830" y2="315.7" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="830,322 826.22,313 833.78,313" fill="#6b7280" stroke="none" stroke-width="1"/>
+<rect x="20" y="322" width="1080" height="232" rx="6" fill="#f8fafc" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="34" y="344" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">Common services (both roles)</text>
+<text x="1086" y="344" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#6b7280" font-style="italic">USB is polled from the main loop. UART and the 1 ms SysTick use interrupts.</text>
+<rect x="35" y="358" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="43" y="376.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">link.c</text>
+<text x="43" y="392.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">Frame layer: builds and parses frames</text>
+<text x="43" y="406.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">(CRC-8) on a UART channel. Frame format:</text>
+<text x="43" y="420.075" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">wire_protocol.h.</text>
+<rect x="303" y="358" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="311" y="376.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">uart.c</text>
+<text x="311" y="392.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">USART1..3 driver, 1 Mbit/s 8N1: ring</text>
+<text x="311" y="406.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">buffers, interrupt driven, TX gated off</text>
+<text x="311" y="420.075" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">while a link is down.</text>
+<rect x="571" y="358" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="579" y="376.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">usb_core.c</text>
+<text x="579" y="392.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">Polled USB device engine: EP0 control</text>
+<text x="579" y="406.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">transfers, standard requests, endpoint</text>
+<text x="579" y="420.075" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">and packet-memory helpers.</text>
+<rect x="839" y="358" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="847" y="376.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">usb_desc.c</text>
+<text x="847" y="392.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">Constant descriptors: device,</text>
+<text x="847" y="406.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">configuration, BOS, MS OS 2.0, HID</text>
+<text x="847" y="420.075" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">report descriptors, strings.</text>
+<rect x="35" y="452" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="43" y="470.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">serial_no.c</text>
+<text x="43" y="486.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">USB serial number text from the chip ID,</text>
+<text x="43" y="500.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">or from the device ID page on clone</text>
+<text x="43" y="514.075" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">chips.</text>
+<rect x="303" y="452" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="311" y="470.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">board.c</text>
+<text x="311" y="486.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">GPIO setup, LED (PC13), role strap</text>
+<text x="311" y="500.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">(PB8), USB D+ pulse, hand-over to the</text>
+<text x="311" y="514.075" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">bootloader.</text>
+<rect x="571" y="452" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="579" y="470.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">clock.c</text>
+<text x="579" y="486.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">72 MHz clock from the 8 MHz crystal (48</text>
+<text x="579" y="500.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">MHz fallback), 1 ms SysTick time base.</text>
+<rect x="839" y="452" width="256" height="86" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="847" y="470.625" font-family="'Courier New', monospace" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">startup.c, mem.c</text>
+<text x="847" y="486.575" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">Vector table, reset and fault handlers;</text>
+<text x="847" y="500.325" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#374151">memcpy / memset for the compiler.</text>
+<line x1="560" y1="554" x2="560" y2="577.7" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="560,584 556.22,575 563.78,575" fill="#6b7280" stroke="none" stroke-width="1"/>
+<rect x="20" y="584" width="1080" height="148" rx="6" fill="#f1f5f9" stroke="#9ca3af" stroke-width="1.6"/>
+<text x="34" y="606" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">STM32F103C8 hardware</text>
+<rect x="35" y="618" width="144" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="107" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">USB full-speed</text>
+<text x="107" y="652" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">PA11 / PA12</text>
+<rect x="187" y="618" width="144" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="259" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">USART1</text>
+<text x="259" y="652" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">PA9 / PA10</text>
+<rect x="339" y="618" width="144" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="411" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">USART2</text>
+<text x="411" y="652" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">PA2 / PA3 (MASTER)</text>
+<rect x="491" y="618" width="144" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="563" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">USART3</text>
+<text x="563" y="652" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">PB10 / PB11 (MASTER)</text>
+<rect x="643" y="618" width="144" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="715" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">GPIO</text>
+<text x="715" y="652" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">PB8 strap, buttons, LED</text>
+<text x="715" y="664" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">PC13</text>
+<rect x="795" y="618" width="144" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="867" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">SysTick</text>
+<text x="867" y="652" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">1 ms time base</text>
+<rect x="947" y="618" width="144" height="50" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="1019" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f2937">Backup registers</text>
+<text x="1019" y="652" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b7280">bootloader hand-over</text>
+<text x="34" y="690" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1f2937">Flash</text>
+<rect x="75" y="676" width="215" height="34" rx="6" fill="#fde2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="182.5" y="697" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1f2937">Bootloader 0x08000000 (7 KB)</text>
+<rect x="293" y="676" width="215" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+<text x="400.5" y="697" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1f2937">Device ID page 0x08001C00 (1 KB)</text>
+<rect x="511" y="676" width="574" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+<text x="798" y="697" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1f2937">Application 0x08002000 (56 KB)</text>
+<rect x="20" y="748" width="1080" height="66" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1.4"/>
+<text x="34" y="768" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#1f2937">Shared headers (include/), used by the firmware, the bootloader and the tests</text>
+<text x="34" y="788" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">wire_protocol.h (frames, message types, CRC) · usb_ids.h (VID/PID, strings, endpoints) · board_pins.h (pins, timing) · mcu_regs.h (STM32F103 registers) · version.h ·</text>
+<text x="34" y="802" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">flash_layout.h</text>
+</svg>

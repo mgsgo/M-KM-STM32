@@ -9,6 +9,9 @@ SPI LCD. Each revision is a folder here.
 
 Later revisions and the SMD socket variant will be added as further folders.
 
+**No PCB?** [`HAND-WIRING.md`](HAND-WIRING.md) explains how to build the system from plain Blue Pill
+modules, wires and four buttons, with figures that show which pin goes where.
+
 ## Licence
 
 The hardware design files in this folder (EasyEDA project, schematic, PCB layout, Gerber, BOM,

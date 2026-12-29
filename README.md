@@ -11,7 +11,7 @@ This repository contains the complete software side:
 |---|---|---|
 | `bootloader/` | USB DFU 1.1 bootloader for the STM32F103C8 (WinUSB, no driver install on Windows) | MIT |
 | `firmware/v400/` | One application image for MASTER and SLAVE (role picked by a strap pin), version 4.00 | MIT |
-| `hardware/` | Carrier board (Blue Pill x4, OLED, SPI LCD): EasyEDA project, schematic PDF, Gerber, BOM | MIT |
+| `hardware/` | Carrier board (Blue Pill x4, OLED, SPI LCD): EasyEDA project, schematic PDF, Gerber, BOM, and a [hand-wiring guide](hardware/HAND-WIRING.md) | MIT |
 | `images/` | Built bootloader and firmware binaries | MIT |
 | `host-windows/` | `UsbKmHost.exe`: tray program for PC A (Windows 11, built with the C# compiler that ships with Windows) | MIT |
 | `host-linux/` | `usbkmhost`: helper for a SLAVE PC on Linux (hidraw) | MIT |
@@ -21,6 +21,39 @@ This repository contains the complete software side:
 
 The carrier board is in [`hardware/`](hardware/). Each firmware version has its own folder under
 `firmware/`; hardware revisions are folders under `hardware/`.
+
+## System overview
+
+![USB-KM system overview](docs/figures/system-overview.svg)
+
+How an input travels:
+
+1. **PC A** has the keyboard and mouse. The Windows program `UsbKmHost.exe` captures them and sends the
+   reports over USB (vendor bulk endpoints, WinUSB) to the **MASTER** board.
+2. The MASTER keeps the **target**: PC A itself or SLAVE 1..3. The target changes with a push button on
+   the board or a command from PC A. Reports go to the target SLAVE only, as CRC-protected frames on a
+   UART link (1 Mbit/s).
+3. The **SLAVE** queues the reports and sends them to its PC as a standard USB HID keyboard, mouse and
+   consumer-control device. That PC needs no software, and the SLAVE also works in the BIOS.
+4. Each SLAVE reports its state (link, USB enumerated, keyboard LEDs); the MASTER sends a status record
+   to PC A every 100 ms.
+
+## Firmware v400 block diagram
+
+![Firmware v400 block diagram](docs/figures/firmware-blocks.svg)
+
+- **One image for both roles.** The strap pin PB8 is read once at power-up: tied to GND = MASTER, open =
+  SLAVE. A separate bootloader in the first 7 KB of flash updates the application over USB DFU.
+- **Role code** (top): `master.c` and `slave.c` are the platform parts (USB device, buttons, main loop);
+  `master_logic.c` makes the MASTER's decisions without touching hardware, so it is tested on a PC
+  (`firmware/v400/tests`).
+- **Common services** (middle): clock, GPIO, USB device engine and descriptors, UART driver and frame
+  layer. USB is polled from the main loop; UART and the 1 ms SysTick use interrupts.
+- **Shared headers** in `include/` define the frame format, USB identifiers, pins and registers once for
+  the firmware, the bootloader and the tests.
+
+The figures are SVG files in [`docs/figures/`](docs/figures/). Details are in the specification,
+`docs/spec/00-overview.md`, 05 (MASTER) and 06 (SLAVE).
 
 ## Clean-room design
 

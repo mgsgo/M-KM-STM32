@@ -64,5 +64,7 @@ with
     SPDX-License-Identifier: MIT
     Copyright (c) 2026 mgsgo
 
-and is newly written. Documentation files (`*.md`) are newly written text. The icon file is
+and is newly written. Documentation files (`*.md`) are newly written text. The figures
+(`docs/figures/*.svg`, `hardware/hand-wiring/*.svg`) are SVG drawings made for this project; the Blue
+Pill outline in them is a generic schematic drawing, not a vendor image, and the pin names are hardware facts. The icon file is
 binary and carries no header; its licence and origin are stated above.

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img"><title>USB-KM system overview</title><desc>PC A with keyboard and mouse is connected by USB to the MASTER board. The MASTER is connected by three UART links to three SLAVE boards, each of which is connected by USB to its own PC.</desc>
+<rect x="0" y="0" width="1120" height="640" rx="0" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+<text x="560" y="30" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2937">USB-KM system overview</text>
+<rect x="20" y="110" width="200" height="300" rx="6" fill="#eef3fb" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="120" y="138" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2937">PC A</text>
+<rect x="38" y="155" width="164" height="62" rx="6" fill="#ffffff" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="120" y="181" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2937">Keyboard + mouse</text>
+<text x="120" y="200" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">plugged into PC A</text>
+<line x1="120" y1="217" x2="120" y2="238.7" stroke="#5b7bb5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="120,245 116.22,236 123.78,236" fill="#5b7bb5" stroke="none" stroke-width="1"/>
+<rect x="38" y="245" width="164" height="150" rx="6" fill="#ffffff" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="120" y="269" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2937">UsbKmHost</text>
+<text x="48" y="289" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Windows tray program.</text>
+<text x="48" y="303.375" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Captures keyboard and</text>
+<text x="48" y="317.75" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">mouse, sends the</text>
+<text x="48" y="332.125" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">reports to the MASTER,</text>
+<text x="48" y="346.5" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">shows the link status,</text>
+<text x="48" y="360.875" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">switches the target</text>
+<text x="48" y="375.25" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">with a hotkey.</text>
+<line x1="226.3" y1="260" x2="328.7" y2="260" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<polygon points="335,260 326,263.78 326,256.22" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polygon points="220,260 229,256.22 229,263.78" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="277" y="248" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563eb">USB</text>
+<text x="277" y="281" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#2563eb">vendor bulk</text>
+<text x="277" y="295" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#2563eb">(WinUSB)</text>
+<rect x="335" y="90" width="250" height="330" rx="6" fill="#fff3d6" stroke="#d98e04" stroke-width="2"/>
+<text x="460" y="122" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1f2937">MASTER</text>
+<text x="460" y="141" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#6b7280">Blue Pill, STM32F103C8</text>
+<text x="350" y="175" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">•</text>
+<text x="362" y="175" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">Strap PB8 tied to GND selects</text>
+<text x="362" y="189.5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">this role</text>
+<text x="350" y="209" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">•</text>
+<text x="362" y="209" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">USB device 1209:0002 (WinUSB, no</text>
+<text x="362" y="223.5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">driver install)</text>
+<text x="350" y="243" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">•</text>
+<text x="362" y="243" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">Holds the target: PC A or SLAVE</text>
+<text x="362" y="257.5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">1..3</text>
+<text x="350" y="277" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">•</text>
+<text x="362" y="277" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">Forwards keyboard / mouse /</text>
+<text x="362" y="291.5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">consumer reports to the target</text>
+<text x="362" y="306" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">SLAVE only</text>
+<text x="350" y="325.5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">•</text>
+<text x="362" y="325.5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">Three UART links, one per SLAVE</text>
+<text x="350" y="345" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">•</text>
+<text x="362" y="345" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">Sends status to PC A every 100</text>
+<text x="362" y="359.5" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#374151">ms</text>
+<rect x="335" y="460" width="250" height="82" rx="6" fill="#f3e8ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<text x="460" y="484" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1f2937">Push buttons (each to GND)</text>
+<text x="400" y="504" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1f2937">PC A: PB9</text>
+<text x="520" y="504" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1f2937">SLAVE1: PB5</text>
+<text x="400" y="522" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1f2937">SLAVE2: PB14</text>
+<text x="520" y="522" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1f2937">SLAVE3: PB15</text>
+<line x1="460" y1="460" x2="460" y2="426.3" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="460,420 463.78,429 456.22,429" fill="#7c3aed" stroke="none" stroke-width="1"/>
+<line x1="591.3" y1="150" x2="708.7" y2="150" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<polygon points="715,150 706,153.78 706,146.22" fill="#d97706" stroke="none" stroke-width="1"/>
+<polygon points="585,150 594,146.22 594,153.78" fill="#d97706" stroke="none" stroke-width="1"/>
+<text x="650" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">UART ch1</text>
+<text x="650" y="142" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#d97706">USART1</text>
+<text x="650" y="171" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#d97706">PA9 / PA10</text>
+<rect x="715" y="95" width="160" height="110" rx="6" fill="#e6f4e6" stroke="#3f8f3f" stroke-width="2"/>
+<text x="795" y="121" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">SLAVE 1</text>
+<text x="795" y="139" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">Blue Pill, PB8 open</text>
+<text x="795" y="158" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">same firmware image</text>
+<text x="795" y="176" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">UART PA9 / PA10</text>
+<line x1="875" y1="150" x2="968.7" y2="150" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<polygon points="975,150 966,153.78 966,146.22" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="925" y="140" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">USB HID</text>
+<rect x="975" y="112" width="125" height="76" rx="6" fill="#eef3fb" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="1037" y="138" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">PC B</text>
+<text x="1037" y="156" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#6b7280">keyboard + mouse</text>
+<text x="1037" y="171" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#6b7280">(also in BIOS)</text>
+<line x1="591.3" y1="270" x2="708.7" y2="270" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<polygon points="715,270 706,273.78 706,266.22" fill="#d97706" stroke="none" stroke-width="1"/>
+<polygon points="585,270 594,266.22 594,273.78" fill="#d97706" stroke="none" stroke-width="1"/>
+<text x="650" y="248" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">UART ch2</text>
+<text x="650" y="262" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#d97706">USART2</text>
+<text x="650" y="291" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#d97706">PA2 / PA3</text>
+<rect x="715" y="215" width="160" height="110" rx="6" fill="#e6f4e6" stroke="#3f8f3f" stroke-width="2"/>
+<text x="795" y="241" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">SLAVE 2</text>
+<text x="795" y="259" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">Blue Pill, PB8 open</text>
+<text x="795" y="278" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">same firmware image</text>
+<text x="795" y="296" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">UART PA9 / PA10</text>
+<line x1="875" y1="270" x2="968.7" y2="270" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<polygon points="975,270 966,273.78 966,266.22" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="925" y="260" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">USB HID</text>
+<rect x="975" y="232" width="125" height="76" rx="6" fill="#eef3fb" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="1037" y="258" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">PC C</text>
+<text x="1037" y="276" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#6b7280">keyboard + mouse</text>
+<text x="1037" y="291" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#6b7280">(also in BIOS)</text>
+<line x1="591.3" y1="390" x2="708.7" y2="390" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<polygon points="715,390 706,393.78 706,386.22" fill="#d97706" stroke="none" stroke-width="1"/>
+<polygon points="585,390 594,386.22 594,393.78" fill="#d97706" stroke="none" stroke-width="1"/>
+<text x="650" y="368" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">UART ch3</text>
+<text x="650" y="382" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#d97706">USART3</text>
+<text x="650" y="411" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#d97706">PB10 / PB11</text>
+<rect x="715" y="335" width="160" height="110" rx="6" fill="#e6f4e6" stroke="#3f8f3f" stroke-width="2"/>
+<text x="795" y="361" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2937">SLAVE 3</text>
+<text x="795" y="379" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">Blue Pill, PB8 open</text>
+<text x="795" y="398" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">same firmware image</text>
+<text x="795" y="416" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#6b7280">UART PA9 / PA10</text>
+<line x1="875" y1="390" x2="968.7" y2="390" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<polygon points="975,390 966,393.78 966,386.22" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="925" y="380" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">USB HID</text>
+<rect x="975" y="352" width="125" height="76" rx="6" fill="#eef3fb" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="1037" y="378" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2937">PC D</text>
+<text x="1037" y="396" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#6b7280">keyboard + mouse</text>
+<text x="1037" y="411" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#6b7280">(also in BIOS)</text>
+<rect x="715" y="470" width="385" height="72" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1.4"/>
+<line x1="730" y1="490" x2="763.7" y2="490" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<polygon points="770,490 761,493.78 761,486.22" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="782" y="494" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">USB full speed</text>
+<line x1="730" y1="512" x2="763.7" y2="512" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<polygon points="770,512 761,515.78 761,508.22" fill="#d97706" stroke="none" stroke-width="1"/>
+<text x="782" y="516" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">UART 1 Mbit/s, 8N1, TX to RX (crossed), common GND</text>
+<line x1="730" y1="534" x2="763.7" y2="534" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+<polygon points="770,534 761,537.78 761,530.22" fill="#7c3aed" stroke="none" stroke-width="1"/>
+<text x="782" y="538" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1f2937">push button to GND</text>
+<rect x="20" y="570" width="1080" height="52" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.4"/>
+<text x="34" y="592" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#374151">Every board carries the same bootloader and the same application image; the strap pin PB8 selects MASTER or SLAVE at power-up. The boards are joined by</text>
+<text x="34" y="608" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#374151">UART and GND only. There is no power wire between boards: each one is powered by the USB port of its own PC.</text>
+</svg>
