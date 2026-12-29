@@ -29,7 +29,7 @@ Rendered by the EasyEDA 3D preview.
 ## Known limitation of this revision
 
 J10 pin 5 (named `LCD_RST` in the schematic) is wired to PB1. The MASTER's SPI MISO pin is PA6, which is
-not routed to J10. To use J10 as a JTAG/XVC port (TDO = PA6, firmware 4.01) wire PA6 to J10 pin 5 with a
+not routed to J10. To use J10 as a JTAG/XVC port (TDO = PA6, firmware 4.01, see [`../../docs/xvc.md`](../../docs/xvc.md)) wire PA6 to J10 pin 5 with a
 jumper, as drawn in [`docs/RST-PA6-jumper.png`](docs/RST-PA6-jumper.png) (bottom view). Leave PB1 as a
 floating input then, and do not plug the LCD in at the same time. Soldering GND of the sockets is hard on
 this revision because the GND pins connect to the pour directly (no thermal relief).

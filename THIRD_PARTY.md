@@ -26,13 +26,27 @@ listed so that licensing is transparent.
 | Linux kernel UAPI headers (`linux/hidraw.h`, `linux/input.h`) | Linux host program | GPL-2.0 WITH Linux-syscall-note | User-space interface headers, which carry the syscall note. Only definitions of the kernel interface are used. |
 | C# compiler `csc.exe` and .NET Framework 4.x | building and running `UsbKmHost.exe` | Microsoft, part of Windows 11 | Not redistributed; used as installed with Windows. The program calls Win32, WinUSB and WinForms through P/Invoke. |
 | Windows PowerShell 5.1 and System.Drawing (GDI+) | generating the icon with `host-windows/scripts/make_icon.ps1` | Microsoft, part of Windows | Not redistributed. The letters in the icon are rendered from the Segoe UI font installed with Windows; no font file is included. |
-| Python 3 (standard library only) | optional check scripts (`scripts/`, `docs/spec/gen_vectors.py`) | PSF License | No third-party Python packages are used. |
+| Python 3 (standard library only) | optional check scripts (`scripts/`, `docs/spec/gen_vectors.py`) | PSF License | These scripts use no third-party Python packages. |
 | J-Link / ST-Link / `STM32_Programmer_CLI` or any DFU host tool | writing the first bootloader / updating firmware | proprietary or various | Not part of this repository and not required to build it. |
 
 Because the "no GNU" rule cannot be met literally for compilers and system libraries, they are
 listed here as build environment and system components, not as code in this tree.
 
+## JTAG/XVC function (firmware 4.01)
+
+No third-party code (see `PROVENANCE.md`). Its PC bridge needs only Python on Windows; on Linux and macOS it
+uses these packages, which are not included in this repository:
+
+| Component | Licence | Notes |
+|---|---|---|
+| pyusb | BSD-3-Clause | USB access |
+| libusb-package | Apache-2.0 | installs a libusb binary; libusb itself is LGPL-2.1-or-later |
+
+AMD Vivado is the XVC client and has its own licence.
+
 ## Public specifications used (facts only, no text copied)
+
+- XVC (Xilinx Virtual Cable) 1.0 protocol, published by AMD/Xilinx.
 
 - USB 2.0, USB HID 1.11 and the HID Usage Tables, USB DFU 1.1 (usb.org).
 - Microsoft OS 2.0 descriptors and WinUSB (Microsoft documentation).

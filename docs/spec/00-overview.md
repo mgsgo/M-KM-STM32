@@ -20,6 +20,8 @@ The files are:
 | 09-usbkmhost-linux.md | Linux SLAVE PC daemon, udev rule, installer, autostart entry |
 | 10-interop-with-existing-host-tools.md | external interfaces that existing scripts and tools depend on |
 | 11-test-vectors.md | CRC, frames, status records, parser resync cases, register values |
+| 12-v401-master-descriptors.md | firmware 4.01: the MASTER as a composite device with an XVC JTAG interface, golden descriptors |
+| gen_v401_descriptors.py | stand-alone generator for the bytes in 12 (`python -I gen_v401_descriptors.py`) |
 | gen_vectors.py | stand-alone generator for all golden bytes in 07 and 11 (`python -I gen_vectors.py`) |
 
 Every file ends with a list of open points. An open point is something that looks surprising

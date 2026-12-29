@@ -35,7 +35,8 @@ Rendered by the EasyEDA 3D preview.
    spokes (45 degrees, 10 mil wide, 10 mil gap) instead of a solid connection, so soldering a GND pin is
    easier. Vias stay solid.
 
-J10 as a JTAG port (pin 1 GND, 3 TCK, 4 TDI, 5 TDO, 7 TMS) is 3.3 V only. Do not plug an LCD and a
+J10 as a JTAG port (pin 1 GND, 3 TCK, 4 TDI, 5 TDO, 7 TMS) is 3.3 V only; the firmware side is described in
+[`../../docs/xvc.md`](../../docs/xvc.md). Do not plug an LCD and a
 JTAG target into J10 at the same time: they share the pins.
 
 ## Design checks

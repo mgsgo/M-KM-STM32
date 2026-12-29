@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img"><title>XVC overview: Vivado to a JTAG target through the MASTER board</title><desc>Vivado talks XVC over TCP to xvc_bridge.py, which talks USB interface 1 of the MASTER; the MASTER shifts the data into the JTAG target. The keyboard and mouse sharing runs at the same time on interface 0.</desc>
+<rect x="0" y="0" width="1120" height="400" rx="0" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+<text x="560" y="30" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#1f2937">XVC: Vivado to a JTAG target through the MASTER board</text>
+<rect x="10" y="50" width="570" height="290" rx="6" fill="#eef3fb" stroke="#5b7bb5" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="24" y="72" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2937">PC A (Windows)</text>
+<rect x="650" y="50" width="250" height="290" rx="6" fill="#fff3d6" stroke="#d98e04" stroke-width="2"/>
+<text x="665" y="72" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1f2937">MASTER board, firmware 4.01</text>
+<rect x="24" y="100" width="224" height="84" rx="6" fill="#ffffff" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="33" y="120.475" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">Vivado</text>
+<text x="33" y="137.15" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Hardware Manager. Add Xilinx</text>
+<text x="33" y="151.525" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Virtual Cable: host localhost,</text>
+<text x="33" y="165.9" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">port 2542.</text>
+<rect x="330" y="100" width="230" height="84" rx="6" fill="#ffffff" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="339" y="120.475" font-family="'Courier New', monospace" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">xvc_bridge.py</text>
+<text x="339" y="137.15" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">XVC server on TCP 2542. Turns the</text>
+<text x="339" y="151.525" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">requests into USB packets; enables</text>
+<text x="339" y="165.9" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">and releases the JTAG pins.</text>
+<line x1="254.3" y1="142" x2="323.7" y2="142" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<polygon points="330,142 321,145.78 321,138.22" fill="#2563eb" stroke="none" stroke-width="1"/>
+<polygon points="248,142 257,138.22 257,145.78" fill="#2563eb" stroke="none" stroke-width="1"/>
+<text x="289" y="134" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2563eb">TCP</text>
+<text x="289" y="160" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#2563eb">XVC 1.0</text>
+<rect x="330" y="232" width="230" height="84" rx="6" fill="#ffffff" stroke="#5b7bb5" stroke-width="1.4"/>
+<text x="339" y="252.475" font-family="'Courier New', monospace" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">UsbKmHost.exe</text>
+<text x="339" y="269.15" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Keyboard and mouse sharing,</text>
+<text x="339" y="283.525" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">unchanged. Runs at the same time.</text>
+<rect x="666" y="100" width="218" height="84" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+<text x="675" y="120.05" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">XVC + JTAG engine</text>
+<text x="675" y="136.725" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Interface 1 (bulk EP3 / EP4).</text>
+<text x="675" y="151.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Shifts the vectors: SPI1 + DMA1</text>
+<text x="675" y="165.475" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">or bit-bang.</text>
+<rect x="666" y="232" width="218" height="84" rx="6" fill="#ffffff" stroke="#d98e04" stroke-width="1.4"/>
+<text x="675" y="252.05" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2937">Keyboard / mouse logic</text>
+<text x="675" y="268.725" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Interface 0 (bulk EP1 / EP2).</text>
+<text x="675" y="283.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Target selection, buttons, UART</text>
+<text x="675" y="297.475" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">links.</text>
+<line x1="566.3" y1="142" x2="659.7" y2="142" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<polygon points="666,142 657,145.78 657,138.22" fill="#d97706" stroke="none" stroke-width="1"/>
+<polygon points="560,142 569,138.22 569,145.78" fill="#d97706" stroke="none" stroke-width="1"/>
+<text x="613" y="130" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">USB</text>
+<text x="613" y="160" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#d97706">interface 1</text>
+<line x1="566.3" y1="274" x2="659.7" y2="274" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<polygon points="666,274 657,277.78 657,270.22" fill="#d97706" stroke="none" stroke-width="1"/>
+<polygon points="560,274 569,270.22 569,277.78" fill="#d97706" stroke="none" stroke-width="1"/>
+<text x="613" y="262" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#d97706">USB</text>
+<text x="613" y="292" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#d97706">interface 0</text>
+<rect x="960" y="100" width="150" height="130" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<text x="969" y="120.475" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">JTAG target</text>
+<text x="969" y="137.15" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">FPGA or CPLD, 3.3 V</text>
+<text x="969" y="151.525" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">logic. TCK, TMS, TDI,</text>
+<text x="969" y="165.9" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">TDO and GND.</text>
+<line x1="890.3" y1="142" x2="953.7" y2="142" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+<polygon points="960,142 951,145.78 951,138.22" fill="#0284c7" stroke="none" stroke-width="1"/>
+<polygon points="884,142 893,138.22 893,145.78" fill="#0284c7" stroke="none" stroke-width="1"/>
+<text x="922" y="130" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#0284c7">JTAG</text>
+<rect x="960" y="232" width="150" height="84" rx="6" fill="#e6f4e6" stroke="#3f8f3f" stroke-width="1.4"/>
+<text x="969" y="252.475" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1f2937">SLAVE boards</text>
+<text x="969" y="269.15" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">Three UART links, as</text>
+<text x="969" y="283.525" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#374151">before.</text>
+<line x1="890.3" y1="274" x2="953.7" y2="274" stroke="#3f8f3f" stroke-width="3" stroke-linecap="round"/>
+<polygon points="960,274 951,277.78 951,270.22" fill="#3f8f3f" stroke="none" stroke-width="1"/>
+<polygon points="884,274 893,270.22 893,277.78" fill="#3f8f3f" stroke="none" stroke-width="1"/>
+<text x="922" y="262" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#3f8f3f">UART</text>
+<rect x="10" y="356" width="1100" height="34" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.4"/>
+<text x="560" y="378" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#1f2937">J10 pins: TCK PA5, TDI PA7, TDO PA6, TMS PA4. The pins are floating inputs until the PC program enables them; the SLAVE boards are not involved.</text>
+</svg>

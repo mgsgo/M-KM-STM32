@@ -2,7 +2,7 @@
 
 You do not need the PCB. A working USB-KM is two to four ready-made **Blue Pill** modules
 (STM32F103C8), a handful of wires and four push buttons. This guide shows what to connect where.
-It matches firmware **4.00** (`../firmware/v400`, ready-made binaries in `../images`).
+It matches firmware **4.00** (`../firmware/v400`) and **4.01** (`../firmware/v401`); ready-made binaries are in `../images`.
 
 | Figure | Shows |
 |---|---|
@@ -10,6 +10,7 @@ It matches firmware **4.00** (`../firmware/v400`, ready-made binaries in `../ima
 | [`master-pins.svg`](hand-wiring/master-pins.svg) | every pin to wire on the MASTER |
 | [`slave-pins.svg`](hand-wiring/slave-pins.svg) | the three wires of a SLAVE |
 | [`swd-programming.svg`](hand-wiring/swd-programming.svg) | ST-LINK connection for the first programming |
+| [`jtag-pins.svg`](hand-wiring/jtag-pins.svg) | optional: the JTAG wires of the MASTER (firmware 4.01) |
 
 ## 1. What you build
 
@@ -53,7 +54,8 @@ Smallest useful system: one MASTER and one SLAVE (two Blue Pills).
 ## 5. Step 2: first programming with the ST-LINK
 
 A new Blue Pill has no bootloader. Write the bootloader and the application once through SWD.
-Every board gets the same two files.
+Every board gets the same two files: the bootloader and one application file. Use 4.00, or 4.01 if you want the
+JTAG function (section 11); use the same version on all boards.
 
 ![SWD programming](hand-wiring/swd-programming.svg)
 
@@ -63,6 +65,8 @@ Leave the USB cable unplugged. Then, from the repository root:
 
     STM32_Programmer_CLI -c port=SWD mode=UR -d images/usbkm-bootloader-4.00.bin 0x08000000 -v
     STM32_Programmer_CLI -c port=SWD mode=UR -d images/usbkm-firmware-4.00.bin 0x08002000 -v -rst
+
+(for 4.01 use `images/usbkm-firmware-4.01.bin`).
 
 - Do **not** run a full chip erase on a board that has already been used. The page at `0x08001C00`
   holds the serial number that the bootloader generated; erasing it gives the board a new serial.
@@ -139,7 +143,27 @@ channels of missing SLAVEs unconnected.
 | The link works only sometimes | Loose jumper wires or wires that are too long for a 1 Mbit/s signal; use short wires. |
 | The board does not start after programming | BOOT0 jumper must be at 0. Write both binaries again. Press RESET twice quickly to force the bootloader. |
 
-## 11. Not needed
+## 11. Optional: JTAG for Vivado (firmware 4.01)
+
+With firmware 4.01 the MASTER is also a JTAG adapter for the Xilinx Vivado hardware manager. Write
+`images/usbkm-firmware-4.01.bin` to the boards and add five wires to the MASTER:
+
+![JTAG pins](hand-wiring/jtag-pins.svg)
+
+| MASTER pin | To the target | Direction |
+|---|---|---|
+| PA5 | TCK | board to target |
+| PA7 | TDI | board to target |
+| PA6 | TDO | target to board |
+| PA4 | TMS | board to target |
+| GND | GND | |
+
+3.3 V logic only; do not connect the board's 3.3 V pin to a powered target. Then run
+`python tools/xvc/xvc_bridge.py` on PC A and add the virtual cable `localhost:2542` in Vivado; the steps are in
+`../README.md` (*Using Vivado*) and `../docs/xvc.md`. The keyboard and mouse sharing keeps working during
+JTAG use. If you use the carrier board instead, the same signals are on its J10.
+
+## 12. Not needed
 
 The carrier board also has an I2C OLED header, an SPI LCD header and a spare IO header. Firmware 4.00
 does not use them; leave those pins unconnected when hand-wiring.

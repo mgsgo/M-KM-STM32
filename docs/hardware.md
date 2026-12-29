@@ -140,3 +140,17 @@ For the MASTER, the first matching row wins.
 
 VID 0x1209 with PIDs 0x0001-0x0003 are pid.codes **test** PIDs. They are fine for private use,
 but replace them with allocated PIDs before you distribute hardware.
+
+## JTAG pins (firmware 4.01)
+
+Firmware 4.01 can use four pins of the MASTER as a JTAG port (Xilinx Virtual Cable, see [`xvc.md`](xvc.md)):
+
+| Function | Pin | Direction / mode |
+|---|---|---|
+| TCK | PA5 | push-pull output while enabled |
+| TDI | PA7 | push-pull output while enabled |
+| TMS | PA4 | push-pull output while enabled |
+| TDO | PA6 | input with pull-up while enabled |
+
+All four are floating inputs until the PC program enables them. PB0 and PB1 are never driven. These are the
+SPI pins of the display connector J10 of the carrier board: use the display or the JTAG target, not both.

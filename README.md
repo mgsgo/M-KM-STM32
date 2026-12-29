@@ -5,18 +5,23 @@ One keyboard and mouse control up to four PCs. A **MASTER** Blue Pill is connect
 Blue Pills, each of which looks like a normal USB keyboard + mouse to its own PC. The target PC is
 switched with a hotkey on PC A or with a push button on the carrier board.
 
+Since firmware **4.01** the MASTER is also a **JTAG adapter for Vivado** (XVC), usable while the
+keyboard and mouse sharing is running. See [Using Vivado](#using-vivado-xvc-firmware-401).
+
 This repository contains the complete software side:
 
 | Folder | Contents | Licence |
 |---|---|---|
 | `bootloader/` | USB DFU 1.1 bootloader for the STM32F103C8 (WinUSB, no driver install on Windows) | MIT |
 | `firmware/v400/` | One application image for MASTER and SLAVE (role picked by a strap pin), version 4.00 | MIT |
+| `firmware/v401/` | Version 4.01: 4.00 plus the XVC JTAG function of the MASTER | MIT |
+| `tools/xvc/` | PC side of the JTAG function: XVC server for Vivado (Python) | MIT |
 | `hardware/` | Carrier board (Blue Pill x4, OLED, SPI LCD): EasyEDA project, schematic PDF, Gerber, BOM, and a [hand-wiring guide](hardware/HAND-WIRING.md) | MIT |
 | `images/` | Built bootloader and firmware binaries | MIT |
 | `host-windows/` | `UsbKmHost.exe`: tray program for PC A (Windows 11, built with the C# compiler that ships with Windows) | MIT |
 | `host-linux/` | `usbkmhost`: helper for a SLAVE PC on Linux (hidraw) | MIT |
 | `include/` | Shared headers: USB IDs, flash layout, wire protocol, pins, register map, version | MIT |
-| `docs/` | Behaviour specification (`docs/spec/`) and hardware notes (`docs/hardware.md`) | MIT |
+| `docs/` | Behaviour specification (`docs/spec/`), hardware notes (`docs/hardware.md`), XVC description (`docs/xvc.md`) | MIT |
 | `tests/` | Host tests of the wire protocol (C) | MIT |
 
 The carrier board is in [`hardware/`](hardware/). Each firmware version has its own folder under
@@ -55,11 +60,85 @@ How an input travels:
 The figures are SVG files in [`docs/figures/`](docs/figures/). Details are in the specification,
 `docs/spec/00-overview.md`, 05 (MASTER) and 06 (SLAVE).
 
+## Firmware v401 block diagram (with XVC)
+
+![Firmware v401 block diagram](docs/figures/firmware-blocks-v401.svg)
+
+Version 4.01 has the same layers as 4.00. The blue boxes are new: in the MASTER role `xvc.c` (protocol and
+shift engine), `xvc_usb.c` (USB interface 1, bulk EP3 / EP4) and `jtag_io.c` / `jtag_hw.c` (TCK generation, SPI1 + DMA1
+or bit-banging on PA4..PA7). The MASTER becomes a composite USB device; the SLAVE role is unchanged and never
+touches the JTAG pins. The USB descriptors of 4.01 are in `docs/spec/12-v401-master-descriptors.md`, details of
+the function in [`docs/xvc.md`](docs/xvc.md).
+
+## Using Vivado (XVC, firmware 4.01)
+
+![XVC overview](docs/figures/xvc-overview.svg)
+
+The MASTER shows up as a composite USB device: interface 0 for the keyboard/mouse host program and interface 1
+for JTAG. SLAVE boards do not have this function.
+
+### Wiring (MASTER board, 3.3 V only)
+
+| JTAG signal | STM32 pin | Direction |
+|---|---|---|
+| TCK | PA5 | board to target |
+| TDI | PA7 | board to target |
+| TDO | PA6 | target to board |
+| TMS | PA4 | board to target |
+| GND | GND | |
+
+On the carrier boards these pins are on connector J10 (pins 3, 4, 5, 7 and GND on pin 1; A01 needs a jumper
+for PA6, see `hardware/`). Do not connect the board's 3.3 V output to a powered target. The pins are shared with
+the SPI connector for a display: connect either the display or the JTAG target, never both. Hand-wiring: see
+[`hardware/HAND-WIRING.md`](hardware/HAND-WIRING.md).
+
+### Start the server (PC with the MASTER)
+
+Write `images/usbkm-firmware-4.01.bin` to the MASTER first. Windows needs Python 3 and nothing else (no driver,
+no packages). On Linux or macOS install `pyusb` and `libusb-package` first (not tested there).
+
+    python tools/xvc/xvc_bridge.py --list        boards found
+    python tools/xvc/xvc_bridge.py --selftest    reads the IDCODE of the target
+    python tools/xvc/xvc_bridge.py               server on localhost:2542, leave it running
+
+### Connect from Vivado
+
+GUI: *Hardware Manager* -> *Open target* -> *Open New Target* -> *Local server* -> *Add Xilinx Virtual
+Cable* -> host `localhost`, port `2542`. Vivado does not find XVC cables by itself.
+
+Tcl:
+
+    open_hw_manager
+    connect_hw_server
+    open_hw_target -xvc_url localhost:2542
+    set dev [lindex [get_hw_devices] 0]
+    set_property PROGRAM.FILE {design.bit} $dev
+    set_property PROBES.FILE {design.ltx} $dev
+    program_hw_devices $dev
+    refresh_hw_device $dev
+
+Stop the server with Ctrl-C; the JTAG pins are released. If it was killed, run
+`python tools/xvc/xvc_bridge.py --disable`.
+
+### What was tested, and limits
+
+- Vivado 2025.2.1 with an XC7K325T: detection, bitstream programming, ILA capture, and 14 programmings in a row
+  while the keyboard and mouse sharing was in use. TCK is 9 MHz; lower it with `--tck` for long wires.
+- It is slower than a dedicated cable (USB full speed): a compressed bitstream of about 1.3 MB took about 10 s.
+- Programming the configuration flash (`.mcs`) has not been tested.
+- The server has no authentication. It listens on `127.0.0.1`; use `--bind` only on a trusted network.
+
+More in [`docs/xvc.md`](docs/xvc.md) and [`tools/xvc/README.md`](tools/xvc/README.md).
+
 ## Clean-room design
 
 The code in this repository was written as a clean-room re-implementation of an earlier private
 implementation of the same product. It is meant to be new code, not a copy, translation or edit
 of that implementation, and it contains no code from any other project.
+
+**Exception: the JTAG/XVC function** (`firmware/v401/src/xvc*`, `firmware/v401/src/jtag*`, `tools/xvc/`) is not
+part of the clean-room rewrite. It was ported from the maintainer's own STM32F103 JTAG adapter project, which
+also contains no third-party code (see `PROVENANCE.md`).
 
 The process:
 
@@ -114,19 +193,19 @@ The USB manufacturer string of all three devices is `USB-KM Project`.
 Nothing needs to be installed beyond a compiler for each target.
 
 - **Bootloader and firmware** (needs `arm-none-eabi-gcc` and `make`):
-  `make -C bootloader` and `make -C firmware/v400` with the toolchain on `PATH`, or
+  `make -C bootloader` and `make -C firmware/v400` (or `firmware/v401`) with the toolchain on `PATH`, or
   `make -C bootloader TOOLCHAIN=<dir>/arm-none-eabi-` and
   `make -C firmware/v400 TOOLCHAIN=<dir>/arm-none-eabi-` otherwise. In both Makefiles `TOOLCHAIN` is
   the full tool prefix (directory plus `arm-none-eabi-`). Results are in `build/` (`.bin`,
   `.hex`). `make check` runs the descriptor check (Python 3, standard library only; add
   `PYTHON=python` where Python 3 is not called `python3`). Details in `bootloader/README.md`
-  and `firmware/v400/README.md`.
+  and `firmware/v400/README.md`, `firmware/v401/README.md`.
 - **Windows host program:** run `host-windows\build.cmd`. It uses the C# compiler of the .NET
   Framework 4.8 that is part of Windows 11, so no SDK or other installation is needed. The result is
   `host-windows\bin\UsbKmHost.exe` (with the program icon and file version 4.0.0.0). See
   `host-windows/README.md`.
 - **Linux host program:** `make -C host-linux` (gcc, glibc, kernel headers only). See `host-linux/README.md`.
-- **Host tests:** `make -C tests/c_proto_test` (shared C protocol header), `make -C firmware/v400/tests`
+- **Host tests:** `make -C tests/c_proto_test` (shared C protocol header), `make -C firmware/v400/tests` and `make -C firmware/v401/tests`
   (firmware logic on the host), `host-windows\tests\csharp_proto_test\build_and_run.cmd` (C#).
 
 ## Installing on hardware
@@ -139,13 +218,13 @@ DFU 1.1 host tool (VID/PID in `include/usb_ids.h`, transfer size 1024 bytes, app
 double reset, or when no valid application is present (`docs/spec/02-flash-map-and-boot-handshake.md`).
 No host tool is bundled in this repository.
 
-**Status:** firmware 4.00 builds without warnings and passes the descriptor checks. It was run on
-hardware with one MASTER and one SLAVE board; the second and third SLAVE ports have not been
-tested.
+**Status:** firmware 4.00 and 4.01 build without warnings and pass the descriptor checks. Both were run on
+hardware with one MASTER and one SLAVE board, 4.01 also with Vivado (see above); the second and third SLAVE
+ports have not been tested.
 
 ## Built images
 
-Ready-to-write bootloader and firmware binaries are in [images/](images/README.md).
+Ready-to-write binaries (bootloader 4.00, firmware 4.00 and 4.01) are in [`images/`](images/README.md).
 
 ## Privacy note
 
