@@ -51,7 +51,7 @@ reply per request.
 
 | cmd | Name | Request payload | Reply payload |
 |---|---|---|---|
-| 1 | INFO | none | u16 protocol version (1), u16 firmware version, u16 largest vector in bytes, u16 core clock in MHz, u32 TCK period in ns, u8 pins enabled, 3 bytes 0 |
+| 1 | INFO | none | u16 protocol version (1), u16 firmware version, u16 largest vector in bytes, u16 core clock in MHz, u32 TCK period in ns, u8 pins enabled, u8 display status (4.02, see `firmware/v402/README.md`; 0 before), 2 bytes 0 |
 | 2 | SETTCK | u32 TCK period in ns | u32 period actually set |
 | 3 | SHIFT | u32 number of bits, TMS vector, TDI vector | TDO vector; (bits + 7) / 8 bytes each |
 | 4 | ENABLE | u8 0 or 1 | u8 state |

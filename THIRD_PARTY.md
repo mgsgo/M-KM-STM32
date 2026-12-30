@@ -32,6 +32,11 @@ listed so that licensing is transparent.
 Because the "no GNU" rule cannot be met literally for compilers and system libraries, they are
 listed here as build environment and system components, not as code in this tree.
 
+## Display test (firmware 4.02)
+
+No third-party code and no third-party fonts (see `PROVENANCE.md`). The SSD1306 and ST7789V command sequences are
+the ones of the controller data sheets; no vendor library is used.
+
 ## JTAG/XVC function (firmware 4.01)
 
 No third-party code (see `PROVENANCE.md`). Its PC bridge needs only Python on Windows; on Linux and macOS it

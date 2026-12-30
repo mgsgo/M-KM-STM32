@@ -6,7 +6,8 @@ Blue Pills, each of which looks like a normal USB keyboard + mouse to its own PC
 switched with a hotkey on PC A or with a push button on the carrier board.
 
 Since firmware **4.01** the MASTER is also a **JTAG adapter for Vivado** (XVC), usable while the
-keyboard and mouse sharing is running. See [Using Vivado](#using-vivado-xvc-firmware-401).
+keyboard and mouse sharing is running. See [Using Vivado](#using-vivado-xvc-firmware-401). Firmware **4.02** adds a
+test picture on the OLED and the LCD of the carrier board ([`firmware/v402`](firmware/v402/README.md)).
 
 This repository contains the complete software side:
 
@@ -15,6 +16,7 @@ This repository contains the complete software side:
 | `bootloader/` | USB DFU 1.1 bootloader for the STM32F103C8 (WinUSB, no driver install on Windows) | MIT |
 | `firmware/v400/` | One application image for MASTER and SLAVE (role picked by a strap pin), version 4.00 | MIT |
 | `firmware/v401/` | Version 4.01: 4.00 plus the XVC JTAG function of the MASTER | MIT |
+| `firmware/v402/` | Version 4.02: 4.01 plus a test picture on the carrier board's OLED and LCD | MIT |
 | `tools/xvc/` | PC side of the JTAG function: XVC server for Vivado (Python) | MIT |
 | `hardware/` | Carrier board (Blue Pill x4, OLED, SPI LCD): EasyEDA project, schematic PDF, Gerber, BOM, and a [hand-wiring guide](hardware/HAND-WIRING.md) | MIT |
 | `images/` | Built bootloader and firmware binaries | MIT |
@@ -193,19 +195,19 @@ The USB manufacturer string of all three devices is `USB-KM Project`.
 Nothing needs to be installed beyond a compiler for each target.
 
 - **Bootloader and firmware** (needs `arm-none-eabi-gcc` and `make`):
-  `make -C bootloader` and `make -C firmware/v400` (or `firmware/v401`) with the toolchain on `PATH`, or
+  `make -C bootloader` and `make -C firmware/v400` (or `firmware/v401`, `firmware/v402`) with the toolchain on `PATH`, or
   `make -C bootloader TOOLCHAIN=<dir>/arm-none-eabi-` and
   `make -C firmware/v400 TOOLCHAIN=<dir>/arm-none-eabi-` otherwise. In both Makefiles `TOOLCHAIN` is
   the full tool prefix (directory plus `arm-none-eabi-`). Results are in `build/` (`.bin`,
   `.hex`). `make check` runs the descriptor check (Python 3, standard library only; add
   `PYTHON=python` where Python 3 is not called `python3`). Details in `bootloader/README.md`
-  and `firmware/v400/README.md`, `firmware/v401/README.md`.
+  and `firmware/v400/README.md`, `firmware/v401/README.md`, `firmware/v402/README.md`.
 - **Windows host program:** run `host-windows\build.cmd`. It uses the C# compiler of the .NET
   Framework 4.8 that is part of Windows 11, so no SDK or other installation is needed. The result is
   `host-windows\bin\UsbKmHost.exe` (with the program icon and file version 4.0.0.0). See
   `host-windows/README.md`.
 - **Linux host program:** `make -C host-linux` (gcc, glibc, kernel headers only). See `host-linux/README.md`.
-- **Host tests:** `make -C tests/c_proto_test` (shared C protocol header), `make -C firmware/v400/tests` and `make -C firmware/v401/tests`
+- **Host tests:** `make -C tests/c_proto_test` (shared C protocol header), `make -C firmware/v400/tests`, `make -C firmware/v401/tests` and `make -C firmware/v402/tests`
   (firmware logic on the host), `host-windows\tests\csharp_proto_test\build_and_run.cmd` (C#).
 
 ## Installing on hardware
@@ -218,13 +220,14 @@ DFU 1.1 host tool (VID/PID in `include/usb_ids.h`, transfer size 1024 bytes, app
 double reset, or when no valid application is present (`docs/spec/02-flash-map-and-boot-handshake.md`).
 No host tool is bundled in this repository.
 
-**Status:** firmware 4.00 and 4.01 build without warnings and pass the descriptor checks. Both were run on
-hardware with one MASTER and one SLAVE board, 4.01 also with Vivado (see above); the second and third SLAVE
-ports have not been tested.
+**Status:** firmware 4.00, 4.01 and 4.02 build without warnings and pass the descriptor checks. All were run on
+hardware with one MASTER and one SLAVE board, 4.01 and 4.02 also with Vivado (see above); 4.02 also with the
+OLED and the LCD of an A01 carrier board (orientation checked by eye). The second and third SLAVE ports have not
+been tested.
 
 ## Built images
 
-Ready-to-write binaries (bootloader 4.00, firmware 4.00 and 4.01) are in [`images/`](images/README.md).
+Ready-to-write binaries (bootloader 4.00, firmware 4.00, 4.01 and 4.02) are in [`images/`](images/README.md).
 
 ## Privacy note
 

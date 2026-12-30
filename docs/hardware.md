@@ -152,5 +152,20 @@ Firmware 4.01 can use four pins of the MASTER as a JTAG port (Xilinx Virtual Cab
 | TMS | PA4 | push-pull output while enabled |
 | TDO | PA6 | input with pull-up while enabled |
 
-All four are floating inputs until the PC program enables them. PB0 and PB1 are never driven. These are the
+All four are floating inputs until the PC program enables them. In 4.01 PB0 and PB1 are never driven. These are the
 SPI pins of the display connector J10 of the carrier board: use the display or the JTAG target, not both.
+
+## Displays on the carrier board (firmware 4.02)
+
+Firmware 4.02 draws a test picture on both displays when the MASTER starts (see
+[`../firmware/v402/README.md`](../firmware/v402/README.md)):
+
+| Display | Connector | Pins | Controller |
+|---|---|---|---|
+| OLED 0.96", 128 x 64 | J9 | PB6 SCL, PB7 SDA (I2C1, 400 kHz, address 0x3C or 0x3D), pull-ups R1/R2 on the board | SSD1306 |
+| LCD 2.0", 240 x 320 | J10 | PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC, PB1 RST (A01) | ST7789V, write only |
+
+The pictures are turned to match the way the modules sit on the board: OLED 64 x 128 portrait, LCD 320 x 240
+landscape. J10 pin 5 is PB1 (LCD RST) on A01 and PA6 on A02; 4.02 drives PB1, so on A02 the LCD is only reset
+by its SWRESET command. The LCD pins are the JTAG pins: the firmware gives them back (floating inputs) when the
+PC program enables JTAG, and the LCD keeps its picture.

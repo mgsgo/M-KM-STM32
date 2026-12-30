@@ -35,7 +35,9 @@ import time
 VID, PID = 0x1209, 0x0002
 EP_OUT, EP_IN = 0x03, 0x84
 XVC_PORT = 2542
-MAX_SHIFT_BYTES = 4 << 20               # refuse absurd shift: lengths
+SLOW_QUIET_S = 0.5                       # pause between shifts that ends the chain scan (see XvcServer)
+SLOW_MAX_S = 20.0                        # the slow phase never lasts longer than this
+MAX_SHIFT_BYTES = 4 << 20              # refuse absurd shift: lengths
 
 PROTO_VERSION = 1
 REQ_MAGIC, REPLY_MAGIC, HDR_LEN = 0x58, 0x59, 8
@@ -278,11 +280,12 @@ class ClientGone(Exception):
 class XvcServer:
     """One client at a time (the TAP state belongs to it). opener() -> XvcLink, pins enabled."""
 
-    def __init__(self, opener, port=XVC_PORT, bind="127.0.0.1", max_vector=8192, log=print, verbose=False,
+    def __init__(self, opener, port=XVC_PORT, bind="127.0.0.1", max_vector=8192, log=lambda m: print(m, flush=True), verbose=False,
                  min_latency_ms=20.0, slow_phase_s=5.0):
         self.min_latency = min_latency_ms / 1e3
         self.slow_phase = slow_phase_s
-        self.t_connect = 0.0
+        self.t_connect = self.t_last_shift = 0.0
+        self.in_slow = True
         self.opener, self.max_vector, self.log, self.verbose = opener, max_vector, log, verbose
         self.link = None
         self.running = True
@@ -343,7 +346,16 @@ class XvcServer:
             t_start = time.perf_counter()
             tdo = self.link.shift(tms, tdi, nbits)
             t_usb = (time.perf_counter() - t_start) * 1e3
-            in_slow = (t_start - self.t_connect) < self.slow_phase       # only while hw_server scans the chain
+            # Slow only while hw_server scans the chain: at least slow_phase seconds, then until the
+            # scan burst is over (a pause of SLOW_QUIET_S between two shifts), never longer than
+            # SLOW_MAX_S. A fixed 5 s cut it in the middle of the scan now and then, and the first
+            # connection failed with "No devices detected".
+            age = t_start - self.t_connect
+            if self.in_slow and age >= self.slow_phase and (
+                    t_start - self.t_last_shift > SLOW_QUIET_S or age >= SLOW_MAX_S):
+                self.in_slow = False
+            self.t_last_shift = t_start
+            in_slow = self.in_slow
             wait =(self.min_latency if in_slow else 0.0) - (time.perf_counter() - t_start)
             if wait > 0:                      # hw_server needs a few ms before it can take a reply (see tools/xvc/README.md)
                 time.sleep(wait)
@@ -366,7 +378,8 @@ class XvcServer:
                 with conn:
                     conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
                     quick_ack(conn)
-                    self.t_connect = time.perf_counter()
+                    self.t_connect = self.t_last_shift = time.perf_counter()
+                    self.in_slow = True
                     self.log(f"client {addr[0]}:{addr[1]} connected t={time.perf_counter():.3f}")
                     buf = bytearray()
                     try:
@@ -477,7 +490,8 @@ def main():
     ap.add_argument("--min-latency-ms", type=float, default=20.0,
                     help="least time from request to reply of a shift (default 20; 0 = as fast as possible)")
     ap.add_argument("--slow-phase-s", type=float, default=5.0,
-                    help="apply --min-latency-ms only this long after a client connects (0 = always)")
+                    help="apply --min-latency-ms at least this long after a client connects, and until "
+                         "the chain scan pauses 0.5 s, 20 s at most (0 = always)")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     if not 1 <= a.tck <= 1e9 or a.max_vector < 4:
