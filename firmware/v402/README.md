@@ -40,9 +40,11 @@ the XVC function is described in [`../../docs/xvc.md`](../../docs/xvc.md).
 | Display | Connector | Pins | Controller |
 |---|---|---|---|
 | OLED 0.96", 128 x 64 | J9 | PB6 SCL, PB7 SDA (I2C1, 400 kHz, address 0x3C, then 0x3D) | SSD1306 |
-| LCD 2.0", 240 x 320 | J10 | PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC, PB1 RST | ST7789V, write only |
+| LCD 2.0", 240 x 320 | J10 | PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC, **PA6 RST** (J10 pin 5) | ST7789V, write only |
 
-These are the pins of the **A01** carrier board. On **A02** J10 pin 5 is PA6 instead of PB1, so the RST line of the LCD is not driven by this version (see Known issues).
+These are the pins of the **A02** carrier board. **An A01 board must have the PA6 jumper** (J10 pin 5 to PA6, see
+[`../../hardware/02-4board-th-hole-A01/`](../../hardware/02-4board-th-hole-A01/)): all firmware of this repository, including the
+XVC function of 4.01, assumes that J10 pin 5 is PA6. PB1 is never driven; on A01 it stays a floating input.
 
 **Orientation.** The pictures are drawn the way the modules sit on the carrier board: the OLED as a
 64 x 128 portrait picture (270 degrees clockwise against the default scan direction of the module, done in
@@ -55,9 +57,9 @@ mapping in `oled_rect()` and `LCD_MADCTL` in `src/display.c`.
 (RGB565), MADCTL, INVON, NORON, DISPON. These commands are sent with SCK and MOSI as plain GPIO pins (slowly, tens of kHz), because this module ignored them when they were sent by the SPI hardware. Afterwards the two pins
 go to SPI1 (mode 0, MSB first, 18 MHz) and the pixels are sent by polling.
 
-**Sharing with XVC.** The LCD pins PA4..PA7 are the JTAG pins, and J10 pin 5 is the LCD's RST (PB1) on the A01 board, where TDO
-needs a jumper to it: **connect either the LCD or a JTAG target to J10, never both.** When the PC program
-turns the JTAG pins on (`ENABLE 1`) the firmware first floats PA4..PA7, PB0 and PB1 and resets SPI1; the
+**Sharing with XVC.** The LCD pins PA4..PA7 are the JTAG pins (PA6 is TDO and also the LCD's RST):
+**connect either the LCD or a JTAG target to J10, never both.** When the PC program
+turns the JTAG pins on (`ENABLE 1`) the firmware first floats PA4..PA7 and PB0 and resets SPI1; the
 picture stays on the LCD. After that the LCD is not drawn again until the next reset.
 
 **Status.** The `INFO` reply of the XVC interface carries a status byte at offset 13:
@@ -110,7 +112,7 @@ To enter the bootloader from a running application see the 4.01 README (`MASTER_
 `make check PYTHON=python` compares every constant USB descriptor in the image with the hex tables of specs
 07 and 12 and checks the vector table and the image size (18 checks). `make -C tests` runs the host unit test
 of `master_logic.c`, `hid_queue.c` and `serial_no.c` (needs a host C compiler). The display code has no host
-test; it was run on a board (OLED and LCD, MASTER, A01 carrier): the OLED answered, and the orientation of both
+test; it was run on a board (OLED and LCD, MASTER, A01 carrier with the PA6 jumper): the OLED answered, and the orientation of both
 pictures was checked by eye. The LCD cannot be read back, so the check there is the picture itself.
 
 ## Source layout
@@ -127,8 +129,7 @@ As in [4.01](../v401/README.md#source-layout), plus:
 - The LCD and the JTAG cable cannot be connected to J10 at the same time (see above). After JTAG use, reset
   the board to see the test picture again.
 - If an LCD module is missing or wired differently, nothing happens (no error): the LCD cannot be read.
-- A02: RST of the LCD is on PA6 there, but this version drives PB1 (A01). The SWRESET command still resets the
-  controller, so the picture is expected to appear; this was not tested on an A02 board.
+- Tested on an A01 board with the PA6 jumper, which is electrically the same as A02; not on an A02 board itself.
 - Windows keeps the driver assignment of a MASTER that it has already seen with 4.00, on some PCs. Uninstall
   the device in the Device Manager and plug it in again if interface 1 does not show up.
 - `UsbKmHost.exe` logs the USB interface instance ID instead of the board serial number for a composite MASTER.

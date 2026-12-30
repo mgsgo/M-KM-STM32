@@ -26,13 +26,23 @@ Rendered by the EasyEDA 3D preview.
 |---|---|
 | ![3D view, top](docs/3d-top.png) | ![3D view, bottom](docs/3d-bottom.png) |
 
-## Known limitation of this revision
+## Required modification: jumper from PA6 to J10 pin 5
 
-J10 pin 5 (named `LCD_RST` in the schematic) is wired to PB1. The MASTER's SPI MISO pin is PA6, which is
-not routed to J10. To use J10 as a JTAG/XVC port (TDO = PA6, firmware 4.01, see [`../../docs/xvc.md`](../../docs/xvc.md)) wire PA6 to J10 pin 5 with a
-jumper, as drawn in [`docs/RST-PA6-jumper.png`](docs/RST-PA6-jumper.png) (bottom view). Leave PB1 as a
-floating input then, and do not plug the LCD in at the same time. Soldering GND of the sockets is hard on
-this revision because the GND pins connect to the pour directly (no thermal relief).
+**Every A01 board needs this jumper wire before it is used with the firmware of this repository.** With it,
+A01 is electrically the same as [A02](../04-4board-th-hole-A02/), and the firmware (the XVC JTAG function of 4.01
+and the LCD of 4.02) is written for that pin map.
+
+On the A01 board J10 pin 5 (named `LCD_RST` in the schematic) is wired to PB1, and the MASTER's SPI MISO pin PA6 is
+not routed to J10. Wire **PA6 to J10 pin 5** with a jumper wire, as drawn in the picture (bottom view of the board), and
+leave PB1 unconnected: the firmware never drives it.
+
+![PA6 to J10 pin 5 jumper](docs/RST-PA6-jumper.png)
+
+J10 pin 5 is then the LCD's RST (output) when a display is plugged in and TDO (input) when a JTAG target is
+connected ([`../../docs/xvc.md`](../../docs/xvc.md)); use one of them, never both at the same time. A01 is not
+distributed as a product; its files are kept as the first batch of the design. Use [A02](../04-4board-th-hole-A02/)
+for a new build. Soldering GND of the sockets is hard on this revision because the GND pins connect to the pour
+directly (no thermal relief).
 
 ## Pin use of the MASTER
 
@@ -41,5 +51,5 @@ this revision because the GND pins connect to the pour directly (no thermal reli
 | SLAVE UART links | PA9/PA10 (SLAVE1), PA2/PA3 (SLAVE2), PB10/PB11 (SLAVE3) |
 | Target buttons | PB9 (PC A), PB5 (SLAVE1), PB14 (SLAVE2), PB15 (SLAVE3) |
 | I2C OLED | PB6 (SCL), PB7 (SDA) |
-| SPI LCD (J10) | PA5 SCK, PA7 MOSI, PA4 CS, PB0 DC, PB1 RST |
+| SPI LCD (J10) | PA5 SCK, PA7 MOSI, PA4 CS, PB0 DC, PA6 RST (**with the jumper**; the board itself wires J10 pin 5 to PB1) |
 | Free IO (J11) | PA0, PA1, PC14, PA8, PB12 |

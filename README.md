@@ -89,7 +89,7 @@ for JTAG. SLAVE boards do not have this function.
 | TMS | PA4 | board to target |
 | GND | GND | |
 
-On the carrier boards these pins are on connector J10 (pins 3, 4, 5, 7 and GND on pin 1; A01 needs a jumper
+On the carrier boards these pins are on connector J10 (pins 3, 4, 5, 7 and GND on pin 1; A01 needs the PA6 jumper
 for PA6, see `hardware/`). Do not connect the board's 3.3 V output to a powered target. The pins are shared with
 the SPI connector for a display: connect either the display or the JTAG target, never both. Hand-wiring: see
 [`hardware/HAND-WIRING.md`](hardware/HAND-WIRING.md).

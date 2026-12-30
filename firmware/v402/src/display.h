@@ -9,9 +9,10 @@
  * default scan), the LCD as 320 x 240 (landscape, MADCTL 0xA0 = the GMT020-02
  * reference picture).
  *
- * Pins (A01 carrier): OLED PB6 SCL / PB7 SDA (I2C1). LCD PA5 SCK, PA7 MOSI,
- * PA4 CS (held low), PB0 DC, PB1 RST. The LCD pins are the XVC JTAG pins, so
- * the display gives them back before XVC is enabled (display_release()).
+ * Pins (A02 carrier, A01 with the PA6 jumper): OLED PB6 SCL / PB7 SDA (I2C1).
+ * LCD PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC, PA6 RST (J10 pin 5).
+ * PB1 is never driven. The LCD pins are the XVC JTAG pins (PA6 = TDO), so the
+ * display gives them back before XVC is enabled (display_release()).
  */
 #ifndef APP_DISPLAY_H
 #define APP_DISPLAY_H
@@ -26,7 +27,7 @@
 /* Blocking, about 1 s: init both displays and draw the test pictures. */
 void display_test(void);
 
-/* Float PA4..PA7, PB0, PB1 and reset SPI1 so XVC can use J10. The LCD keeps
+/* Float PA4..PA7, PB0 and reset SPI1 so XVC can use J10. The LCD keeps
  * its picture. No effect when the LCD was not drawn. */
 void display_release(void);
 

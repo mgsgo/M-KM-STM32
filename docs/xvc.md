@@ -26,9 +26,9 @@ second USB interface; the MASTER shifts the JTAG data on four pins of the Blue P
 
 - 3.3 V logic only. Do not connect the board's 3.3 V pin (J10 pin 2) to a powered target; the target needs its
   own power.
-- PB1 is always a floating input in 4.01. On carrier board **A01** J10 pin 5 is wired to PB1, not to PA6: add
-  a jumper wire from PA6 to J10 pin 5 ([`../hardware/02-4board-th-hole-A01/`](../hardware/02-4board-th-hole-A01/)).
-  Carrier board **A02** has PA6 on J10 pin 5 and prints the JTAG names (TCK, TDI, TDO, TMS) on the silkscreen
+- PB1 is always a floating input. On carrier board **A01** J10 pin 5 is wired to PB1, not to PA6: the jumper wire from
+  PA6 to J10 pin 5 is **required** ([`../hardware/02-4board-th-hole-A01/`](../hardware/02-4board-th-hole-A01/)), the firmware
+  assumes it. Carrier board **A02** has PA6 on J10 pin 5 and prints the JTAG names (TCK, TDI, TDO, TMS) on the silkscreen
   ([`../hardware/04-4board-th-hole-A02/`](../hardware/04-4board-th-hole-A02/)).
 - The SPI LCD header and JTAG share these pins: use one of them, never both at the same time.
 - Hand-wired boards: [`../hardware/HAND-WIRING.md`](../hardware/HAND-WIRING.md), section on JTAG.

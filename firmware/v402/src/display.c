@@ -34,7 +34,7 @@
 #define LCD_MOSI 7u             /* GPIOA */
 #define LCD_CS   4u             /* GPIOA, held low */
 #define LCD_DC   0u             /* GPIOB */
-#define LCD_RST  1u             /* GPIOB */
+#define LCD_RST  6u             /* GPIOA: J10 pin 5 on A02 (A01 with the PA6 jumper) */
 
 static uint8_t s_status;
 
@@ -437,15 +437,16 @@ static void lcd_test(void)
     gpio_config(GPIOA, LCD_CS, KM_GPIO_CFG_OUT_PP_2MHZ);
     gpio_config(GPIOA, LCD_SCK, KM_GPIO_CFG_OUT_PP_2MHZ);
     gpio_config(GPIOA, LCD_MOSI, KM_GPIO_CFG_OUT_PP_2MHZ);
-    GPIOB->BSRR = (1ul << LCD_DC) | (1ul << LCD_RST);
+    GPIOB->BSRR = 1ul << LCD_DC;
+    GPIOA->BSRR = 1ul << LCD_RST;
     gpio_config(GPIOB, LCD_DC, KM_GPIO_CFG_OUT_PP_2MHZ);
-    gpio_config(GPIOB, LCD_RST, KM_GPIO_CFG_OUT_PP_2MHZ);
+    gpio_config(GPIOA, LCD_RST, KM_GPIO_CFG_OUT_PP_2MHZ);
     s_spi_on = 0u;
 
     clk_wait_ms(5);                         /* RST high, low, high */
-    GPIOB->BRR = 1ul << LCD_RST;
+    GPIOA->BRR = 1ul << LCD_RST;
     clk_wait_ms(20);
-    GPIOB->BSRR = 1ul << LCD_RST;
+    GPIOA->BSRR = 1ul << LCD_RST;
     clk_wait_ms(150);
 
     lcd_cmd(0x01); clk_wait_ms(150);        /* SWRESET */
@@ -505,10 +506,9 @@ void display_release(void)
     s_spi_on = 0u;
     gpio_config(GPIOA, LCD_CS, KM_GPIO_CFG_IN_FLOAT);
     gpio_config(GPIOA, LCD_SCK, KM_GPIO_CFG_IN_FLOAT);
-    gpio_config(GPIOA, 6u, KM_GPIO_CFG_IN_FLOAT);
+    gpio_config(GPIOA, LCD_RST, KM_GPIO_CFG_IN_FLOAT);   /* PA6 = TDO for XVC */
     gpio_config(GPIOA, LCD_MOSI, KM_GPIO_CFG_IN_FLOAT);
     gpio_config(GPIOB, LCD_DC, KM_GPIO_CFG_IN_FLOAT);
-    gpio_config(GPIOB, LCD_RST, KM_GPIO_CFG_IN_FLOAT);
     s_status |= DISP_ST_RELEASED;
 }
 
