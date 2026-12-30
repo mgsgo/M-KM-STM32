@@ -9,6 +9,8 @@ Since firmware **4.01** the MASTER is also a **JTAG adapter for Vivado** (XVC), 
 keyboard and mouse sharing is running. See [Using Vivado](#using-vivado-xvc-firmware-401). Firmware **4.02** adds a
 test picture on the OLED and the LCD of the carrier board ([`firmware/v402`](firmware/v402/README.md)).
 
+Release notes of every version: [CHANGELOG.md](CHANGELOG.md).
+
 This repository contains the complete software side:
 
 | Folder | Contents | Licence |
