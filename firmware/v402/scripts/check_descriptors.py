@@ -2,7 +2,8 @@
 # Copyright (c) 2026 mgsgo
 """Compare the constant USB descriptors in the firmware image with the golden
 hex tables in docs/spec/07-hid-and-descriptors.md and docs/spec/12-v401-master-descriptors.md
-(firmware 4.01 and 4.02: the MASTER descriptors come from 12), byte for byte.
+(firmware 4.01 and 4.02: the MASTER BOS and MS OS 2.0 set come from 12), and docs/spec/13-v402-master-interface-names.md
+(firmware 4.02: MASTER device and configuration descriptors, interface names), byte for byte.
 
 The descriptor arrays are located by symbol name in the ELF symbol table.
 Their bytes are taken twice - from the ELF section data and from the raw
@@ -14,7 +15,8 @@ application validity rule (docs/spec/02 section 4).
 Standard library only.  Usage:
     python -I check_descriptors.py --elf build/firmware.elf \
         --bin build/firmware.bin --spec ../../docs/spec/07-hid-and-descriptors.md \
-        --spec ../../docs/spec/12-v401-master-descriptors.md
+        --spec ../../docs/spec/12-v401-master-descriptors.md \
+        --spec ../../docs/spec/13-v402-master-interface-names.md
 Exit code 0 = all checks passed.
 """
 
@@ -30,9 +32,9 @@ IMAGE_END = 0x08010000
 #   ("block", heading text)  : "#### <heading>" followed by a ``` hex block
 #   ("string", row label)    : row of the string table in section 7
 EXPECT = [
-    ("usbd_master_device",      ("block", "MASTER 4.01 device (bcdUSB 0x0201, bcdDevice 0x0110) (18 bytes)")),
+    ("usbd_master_device",      ("block", "MASTER 4.02 device (bcdUSB 0x0201, bcdDevice 0x0120) (18 bytes)")),
     ("usbd_slave_device",       ("block", "SLAVE (bcdUSB 0x0200) (18 bytes)")),
-    ("usbd_master_config",      ("block", "MASTER 4.01 configuration (55 bytes)")),
+    ("usbd_master_config",      ("block", "MASTER 4.02 configuration (55 bytes)")),
     ("usbd_slave_config",       ("block", "SLAVE (84 bytes)")),
     ("usbd_master_bos",         ("block", "MASTER 4.01 BOS (33 bytes)")),
     ("usbd_master_msos20",      ("block", "MASTER 4.01 MS OS 2.0 set (338 bytes)")),
@@ -43,6 +45,8 @@ EXPECT = [
     ("usbd_str_manufacturer",   ("string", "1 `USB-KM Project` (30 bytes)")),
     ("usbd_str_product_master", ("string", "2 `USB-KM Master` (28 bytes)")),
     ("usbd_str_product_slave",  ("string", "2 `USB-KM Slave` (26 bytes)")),
+    ("usbd_str_master_if_km",   ("string", "4 `USB-KM Master (KM link)` (48 bytes)")),
+    ("usbd_str_master_if_xvc",  ("string", "5 `USB-KM Master (XVC JTAG)` (50 bytes)")),
 ]
 
 # HID class descriptors (GET_DESCRIPTOR 0x21) are served from inside the

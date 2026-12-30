@@ -58,7 +58,7 @@ const uint8_t usbd_master_config[DESC_MASTER_CONFIG_LEN] = {
     9, DT_CONFIG, LO(DESC_MASTER_CONFIG_LEN), HI(DESC_MASTER_CONFIG_LEN),
     2, KM_USB_CONFIG_VALUE, 0, KM_USB_CONFIG_ATTR, KM_USB_CONFIG_POWER,
     /* interface 0: vendor class, 2 endpoints */
-    9, DT_INTERFACE, 0, 0, 2, 0xFF, 0x00, 0x00, 0,
+    9, DT_INTERFACE, 0, 0, 2, 0xFF, 0x00, 0x00, KM_USB_STR_IDX_MASTER_IF_KM,
     /* EP 0x01 bulk OUT 64 */
     7, DT_ENDPOINT, KM_USB_MASTER_EP_OUT, EP_BULK,
     LO(KM_USB_MASTER_EP_SIZE), HI(KM_USB_MASTER_EP_SIZE), 0,
@@ -66,7 +66,7 @@ const uint8_t usbd_master_config[DESC_MASTER_CONFIG_LEN] = {
     7, DT_ENDPOINT, KM_USB_MASTER_EP_IN, EP_BULK,
     LO(KM_USB_MASTER_EP_SIZE), HI(KM_USB_MASTER_EP_SIZE), 0,
     /* interface 1: XVC, vendor class, 2 endpoints */
-    9, DT_INTERFACE, XVC_ITF_NUM, 0, 2, 0xFF, 0x00, 0x00, 0,
+    9, DT_INTERFACE, XVC_ITF_NUM, 0, 2, 0xFF, 0x00, 0x00, KM_USB_STR_IDX_MASTER_IF_XVC,
     7, DT_ENDPOINT, XVC_EP_OUT, EP_BULK, XVC_EP_SIZE, 0, 0,
     7, DT_ENDPOINT, 0x80u | XVC_EP_IN, EP_BULK, XVC_EP_SIZE, 0, 0,
 };
@@ -311,6 +311,24 @@ const uint8_t usbd_str_product_master[28] = {
     28, DT_STRING,
     U('U'), U('S'), U('B'), U('-'), U('K'), U('M'), U(' '),
     U('M'), U('a'), U('s'), U('t'), U('e'), U('r')
+};
+
+/* "USB-KM Master (KM link)": name of interface 0 (Windows shows it for that function) */
+const uint8_t usbd_str_master_if_km[48] = {
+    48, DT_STRING,
+    U('U'), U('S'), U('B'), U('-'), U('K'), U('M'), U(' '),
+    U('M'), U('a'), U('s'), U('t'), U('e'), U('r'), U(' '),
+    U('('), U('K'), U('M'), U(' '), U('l'), U('i'), U('n'),
+    U('k'), U(')')
+};
+
+/* "USB-KM Master (XVC JTAG)": name of interface 1 */
+const uint8_t usbd_str_master_if_xvc[50] = {
+    50, DT_STRING,
+    U('U'), U('S'), U('B'), U('-'), U('K'), U('M'), U(' '),
+    U('M'), U('a'), U('s'), U('t'), U('e'), U('r'), U(' '),
+    U('('), U('X'), U('V'), U('C'), U(' '), U('J'), U('T'),
+    U('A'), U('G'), U(')')
 };
 
 /* "USB-KM Slave" */

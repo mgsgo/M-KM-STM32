@@ -29,7 +29,7 @@
 /* bcdDevice is the same for all three. Change it whenever an MS OS 2.0
  * descriptor set changes (Windows caches per VID/PID/bcdDevice). */
 #define KM_USB_BCD_DEVICE     0x0100u   /* bootloader, SLAVE */
-#define KM_USB_BCD_DEVICE_MASTER 0x0110u /* MASTER: composite (KM + XVC) */
+#define KM_USB_BCD_DEVICE_MASTER 0x0120u /* MASTER: composite (KM + XVC), interface names (4.02) */
 
 /* bcdUSB: 0x0201 advertises BOS support (bootloader, MASTER). */
 #define KM_USB_BCD_USB_BOOTLOADER 0x0201u
@@ -49,6 +49,8 @@
 #define KM_USB_STR_IDX_PRODUCT      2u
 #define KM_USB_STR_IDX_SERIAL       3u
 #define KM_USB_STR_IDX_DFU_IF       4u   /* bootloader only */
+#define KM_USB_STR_IDX_MASTER_IF_KM  4u  /* MASTER interface 0 name (the bootloader is another image) */
+#define KM_USB_STR_IDX_MASTER_IF_XVC 5u  /* MASTER interface 1 name */
 
 #define KM_USB_LANGID_EN_US   0x0409u
 

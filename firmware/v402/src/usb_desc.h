@@ -40,5 +40,7 @@ extern const uint8_t usbd_str_langid[4];
 extern const uint8_t usbd_str_manufacturer[30];
 extern const uint8_t usbd_str_product_master[28];
 extern const uint8_t usbd_str_product_slave[26];
+extern const uint8_t usbd_str_master_if_km[48];
+extern const uint8_t usbd_str_master_if_xvc[50];
 
 #endif /* APP_USB_DESC_H */

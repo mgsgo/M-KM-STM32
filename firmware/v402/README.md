@@ -21,7 +21,8 @@ The image runs behind the DFU bootloader (`../../bootloader`, the 4.00 bootloade
 is linked at **0x08002000** (56 KB flash, 20 KB RAM). Firmware version word: **0x0402** ("4.02",
 `include/version.h`). This folder is self-contained: it has its own copy of the headers in `include/`.
 
-The USB descriptors are those of 4.01 ([`../../docs/spec/12-v401-master-descriptors.md`](../../docs/spec/12-v401-master-descriptors.md)),
+The USB descriptors are those of 4.01 ([`../../docs/spec/12-v401-master-descriptors.md`](../../docs/spec/12-v401-master-descriptors.md)) plus the
+interface names of 4.02 ([`../../docs/spec/13-v402-master-interface-names.md`](../../docs/spec/13-v402-master-interface-names.md)),
 the XVC function is described in [`../../docs/xvc.md`](../../docs/xvc.md).
 
 ## Differences from 4.01
@@ -29,11 +30,21 @@ the XVC function is described in [`../../docs/xvc.md`](../../docs/xvc.md).
 | | 4.01 | 4.02 |
 |---|---|---|
 | Display | none | test picture on the OLED and the LCD at MASTER start-up (about 1 s, before USB starts) |
+| MASTER interface names | none (both Windows entries are called `USB-KM Master`) | interface 0 `USB-KM Master (KM link)`, interface 1 `USB-KM Master (XVC JTAG)` (`iInterface` strings 4 and 5), bcdDevice 0x0120 |
 | New files | | `src/display.c`, `src/display.h` |
-| Changed files | | `master.c` (one call), `xvc.c` (gives the LCD pins back on `ENABLE 1`, reports the display status), `version.h` |
+| Changed files | | `master.c` (display call, two string cases), `xvc.c` (gives the LCD pins back on `ENABLE 1`, reports the display status), `usb_desc.c/.h` (interface names), `include/usb_ids.h`, `version.h` |
 | XVC `INFO` reply | byte 13 = 0 | byte 13 = display status (see below) |
 | Image size | text about 12.4 KB, bss about 7.4 KB | text about 14.7 KB, bss about 8.4 KB |
 | USB descriptors, SLAVE, bootloader, wire protocol | | unchanged |
+
+## Interface names
+
+The MASTER is a composite device, and Windows lists one entry per interface. With 4.02 each interface has its own
+name (`iInterface` string), so the Device Manager and the registry show `USB-KM Master (KM link)` and
+`USB-KM Master (XVC JTAG)` as the bus-reported device description. bcdDevice is 0x0120. A Windows PC that has
+already installed the MASTER keeps the old display name `USB-KM Master` for the existing entries (the name is stored when the device is first installed); uninstall the two interface entries
+in the Device Manager (administrator) and plug the board in again to get the new names. The check of the
+descriptors is in spec 13.
 
 ## The displays
 
@@ -114,7 +125,7 @@ To enter the bootloader from a running application see the 4.01 README (`MASTER_
 ## Verification
 
 `make check PYTHON=python` compares every constant USB descriptor in the image with the hex tables of specs
-07 and 12 and checks the vector table and the image size (18 checks). `make -C tests` runs the host unit test
+07, 12 and 13 and checks the vector table and the image size (20 checks). `make -C tests` runs the host unit test
 of `master_logic.c`, `hid_queue.c` and `serial_no.c` (needs a host C compiler). The display code has no host
 test; it was run on a board (OLED and LCD, MASTER, A01 carrier with the PA6 jumper): the OLED answered, and the orientation of both
 pictures was checked by eye. The LCD cannot be read back, so the check there is the picture itself.

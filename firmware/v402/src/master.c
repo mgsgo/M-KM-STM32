@@ -135,6 +135,14 @@ static int m_get_descriptor(const struct usb_setup *s, const uint8_t **data,
             *data = usbd_str_product_master;
             *len = sizeof usbd_str_product_master;
             return 1;
+        case KM_USB_STR_IDX_MASTER_IF_KM:
+            *data = usbd_str_master_if_km;
+            *len = sizeof usbd_str_master_if_km;
+            return 1;
+        case KM_USB_STR_IDX_MASTER_IF_XVC:
+            *data = usbd_str_master_if_xvc;
+            *len = sizeof usbd_str_master_if_xvc;
+            return 1;
         case KM_USB_STR_IDX_SERIAL:
             *data = g_serial_desc;
             *len = sizeof g_serial_desc;

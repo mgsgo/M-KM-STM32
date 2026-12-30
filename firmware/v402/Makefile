@@ -85,7 +85,7 @@ size: $(TARGET).elf
 	$(SIZE) $<
 
 check: $(TARGET).bin
-	$(PYTHON) -I scripts/check_descriptors.py --elf $(TARGET).elf --bin $(TARGET).bin --spec ../../docs/spec/07-hid-and-descriptors.md --spec ../../docs/spec/12-v401-master-descriptors.md
+	$(PYTHON) -I scripts/check_descriptors.py --elf $(TARGET).elf --bin $(TARGET).bin --spec ../../docs/spec/07-hid-and-descriptors.md --spec ../../docs/spec/12-v401-master-descriptors.md --spec ../../docs/spec/13-v402-master-interface-names.md
 
 clean:
 	rm -rf $(BUILD)
