@@ -163,7 +163,7 @@ Firmware 4.02 draws a test picture on both displays when the MASTER starts (see
 | Display | Connector | Pins | Controller |
 |---|---|---|---|
 | OLED 0.96", 128 x 64 | J9 | PB6 SCL, PB7 SDA (I2C1, 400 kHz, address 0x3C or 0x3D), pull-ups R1/R2 on the board | SSD1306 |
-| LCD 2.0", 240 x 320 | J10 | PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC, PA6 RST | ST7789V, write only |
+| LCD 2.0", 240 x 320 | J10 | PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC; J10 pin 5 (RST of the LCD, PA6) not driven | ST7789V, write only |
 
 The pictures are turned to match the way the modules sit on the board: OLED 64 x 128 portrait, LCD 320 x 240
 landscape. J10 pin 5 is PA6 on A02; an A01 board needs the jumper from PA6 to J10 pin 5 (all firmware assumes it, PB1 is

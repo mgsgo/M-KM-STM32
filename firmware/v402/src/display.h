@@ -10,7 +10,8 @@
  * reference picture).
  *
  * Pins (A02 carrier, A01 with the PA6 jumper): OLED PB6 SCL / PB7 SDA (I2C1).
- * LCD PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC, PA6 RST (J10 pin 5).
+ * LCD PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC. J10 pin 5 (RST of the LCD, PA6)
+ * is not driven: the module is reset by SWRESET alone (LCD_DRIVE_RST 1 adds a pulse).
  * PB1 is never driven. The LCD pins are the XVC JTAG pins (PA6 = TDO), so the
  * display gives them back before XVC is enabled (display_release()).
  */

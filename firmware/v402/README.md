@@ -40,11 +40,12 @@ the XVC function is described in [`../../docs/xvc.md`](../../docs/xvc.md).
 | Display | Connector | Pins | Controller |
 |---|---|---|---|
 | OLED 0.96", 128 x 64 | J9 | PB6 SCL, PB7 SDA (I2C1, 400 kHz, address 0x3C, then 0x3D) | SSD1306 |
-| LCD 2.0", 240 x 320 | J10 | PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC, **PA6 RST** (J10 pin 5) | ST7789V, write only |
+| LCD 2.0", 240 x 320 | J10 | PA5 SCK, PA7 MOSI, PA4 CS (held low), PB0 DC; J10 pin 5 (RST, PA6) not driven | ST7789V, write only |
 
 These are the pins of the **A02** carrier board. **An A01 board must have the PA6 jumper** (J10 pin 5 to PA6, see
 [`../../hardware/02-4board-th-hole-A01/`](../../hardware/02-4board-th-hole-A01/)): all firmware of this repository, including the
-XVC function of 4.01, assumes that J10 pin 5 is PA6. PB1 is never driven; on A01 it stays a floating input.
+XVC function of 4.01, assumes that J10 pin 5 is PA6 (TDO of the JTAG port, which is also the LCD's RST pin).
+PB1 is never driven; on A01 it stays a floating input.
 
 **Orientation.** The pictures are drawn the way the modules sit on the carrier board: the OLED as a
 64 x 128 portrait picture (270 degrees clockwise against the default scan direction of the module, done in
@@ -53,11 +54,14 @@ upright and not mirrored, and the four corners of the LCD are red (top left), gr
 blue (bottom left) and white (bottom right). If you mount a module differently, change the coordinate
 mapping in `oled_rect()` and `LCD_MADCTL` in `src/display.c`.
 
-**LCD start-up.** Reset pulse (high 5 ms, low 20 ms, high 150 ms), then SWRESET, SLPOUT, COLMOD 0x55
+**LCD start-up.** No hardware reset pulse: the RST pin of the LCD (J10 pin 5, PA6) is left alone and the module is reset
+by the SWRESET command. A hardware reset pulse (high 5 ms, low 20 ms, high 150 ms, built in with
+`-DLCD_DRIVE_RST=1`) did not give a picture on the tested module and board, while the SWRESET-only start-up did;
+the cause was not found. After a 150 ms wait the sequence is SWRESET, SLPOUT, COLMOD 0x55
 (RGB565), MADCTL, INVON, NORON, DISPON. These commands are sent with SCK and MOSI as plain GPIO pins (slowly, tens of kHz), because this module ignored them when they were sent by the SPI hardware. Afterwards the two pins
 go to SPI1 (mode 0, MSB first, 18 MHz) and the pixels are sent by polling.
 
-**Sharing with XVC.** The LCD pins PA4..PA7 are the JTAG pins (PA6 is TDO and also the LCD's RST):
+**Sharing with XVC.** The LCD pins PA4..PA7 are the JTAG pins (PA6 is TDO of the JTAG port and the RST pin of the LCD):
 **connect either the LCD or a JTAG target to J10, never both.** When the PC program
 turns the JTAG pins on (`ENABLE 1`) the firmware first floats PA4..PA7 and PB0 and resets SPI1; the
 picture stays on the LCD. After that the LCD is not drawn again until the next reset.

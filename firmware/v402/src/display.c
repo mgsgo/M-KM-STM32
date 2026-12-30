@@ -34,7 +34,10 @@
 #define LCD_MOSI 7u             /* GPIOA */
 #define LCD_CS   4u             /* GPIOA, held low */
 #define LCD_DC   0u             /* GPIOB */
-#define LCD_RST  6u             /* GPIOA: J10 pin 5 on A02 (A01 with the PA6 jumper) */
+#ifndef LCD_DRIVE_RST
+#define LCD_DRIVE_RST 0         /* 1: hardware reset pulse on LCD_RST */
+#endif
+#define LCD_RST  6u            /* GPIOA: J10 pin 5 on A02 (A01 with the PA6 jumper) */
 
 static uint8_t s_status;
 
@@ -438,16 +441,20 @@ static void lcd_test(void)
     gpio_config(GPIOA, LCD_SCK, KM_GPIO_CFG_OUT_PP_2MHZ);
     gpio_config(GPIOA, LCD_MOSI, KM_GPIO_CFG_OUT_PP_2MHZ);
     GPIOB->BSRR = 1ul << LCD_DC;
-    GPIOA->BSRR = 1ul << LCD_RST;
     gpio_config(GPIOB, LCD_DC, KM_GPIO_CFG_OUT_PP_2MHZ);
-    gpio_config(GPIOA, LCD_RST, KM_GPIO_CFG_OUT_PP_2MHZ);
     s_spi_on = 0u;
 
+#if LCD_DRIVE_RST
+    GPIOA->BSRR = 1ul << LCD_RST;
+    gpio_config(GPIOA, LCD_RST, KM_GPIO_CFG_OUT_PP_2MHZ);
     clk_wait_ms(5);                         /* RST high, low, high */
     GPIOA->BRR = 1ul << LCD_RST;
     clk_wait_ms(20);
     GPIOA->BSRR = 1ul << LCD_RST;
     clk_wait_ms(150);
+#else
+    clk_wait_ms(150);                       /* RST not driven: SWRESET only */
+#endif
 
     lcd_cmd(0x01); clk_wait_ms(150);        /* SWRESET */
     lcd_cmd(0x11); clk_wait_ms(120);        /* SLPOUT */
